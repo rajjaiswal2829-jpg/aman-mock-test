@@ -1,483 +1,378 @@
-
-<!DOCTYPE html>
+!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AMAN MOCK TEST</title>
+<title>AMAN MOCK TEST | UP Board</title>
 <style>
+:root{--navy:#101c3a;--blue:#4169e1;--cyan:#21c7c9;--paper:#f4f7ff;--ink:#17213b;--muted:#6d7892;--green:#16865b;--red:#d44855}
 *{box-sizing:border-box}
-body{margin:0;background:#edf2fa;font-family:Arial;color:#17233b}
-header{background:#142d50;color:white;text-align:center;padding:22px}
-.card{background:white;max-width:600px;margin:20px auto;padding:20px;border-radius:14px;box-shadow:0 3px 14px #0001}
-input,select{width:100%;padding:13px;margin:8px 0 15px;border:1px solid #bbc8d8;border-radius:8px;font-size:16px}
-button{background:#1765d1;color:white;border:0;padding:13px;border-radius:8px;width:100%;margin:7px 0;font-size:16px}
-button:disabled{opacity:.5}
-.hidden{display:none}
-.option{display:block;background:#f1f5fa;padding:12px;margin:7px 0;border-radius:7px}
-.option input{width:auto;margin:0 8px 0 0}
-.question{padding:14px 0;border-bottom:1px solid #ddd}
-#timer{text-align:center;background:#fff0d5;padding:12px;font-weight:bold}
-.result-box{background:#f1f5fa;padding:12px;margin:8px 0;border-radius:8px;text-align:center}
-.review-item{padding:12px;border-bottom:1px solid #ddd}
-.correct{color:green;font-weight:bold}
-.wrong{color:red;font-weight:bold}
-footer{text-align:center;padding:20px;color:#667}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,Arial,sans-serif}
+header{background:linear-gradient(125deg,#101c3a,#263f83 65%,#167f9a);color:#fff;padding:30px 18px 38px;text-align:center;border-radius:0 0 28px 28px}
+header .tag{display:inline-block;background:#ffffff20;border:1px solid #ffffff40;border-radius:30px;padding:6px 13px;font-size:12px;letter-spacing:1px}
+header h1{margin:12px 0 4px;font-size:30px;letter-spacing:1px}
+header p{margin:0;color:#dce8ff}
+main{max-width:760px;margin:-18px auto 30px;padding:0 14px}
+.panel{background:#fff;border:1px solid #e4eaf5;border-radius:20px;padding:22px;margin:16px 0;box-shadow:0 12px 32px #162b5010}
+h2{margin:0 0 15px;font-size:22px}
+h3{margin:18px 0 10px}
+label{display:block;font-weight:650;font-size:14px;margin:12px 0 6px}
+input,select{width:100%;padding:14px;border:1px solid #d4ddec;border-radius:12px;background:#fbfcff;font-size:16px;color:var(--ink);outline:none}
+input:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #4169e118}
+button{width:100%;border:0;border-radius:12px;padding:14px 16px;margin-top:10px;background:linear-gradient(110deg,var(--blue),#258fca);color:#fff;font-size:15px;font-weight:750;letter-spacing:.3px;cursor:pointer}
+button.secondary{background:#edf2ff;color:#294b9b}
+button.danger{background:#fff0f1;color:#b52c3b}
+button:disabled{opacity:.55;cursor:wait}
+.hidden{display:none!important}
+.note{font-size:13px;color:var(--muted);line-height:1.5}
+.message{margin:12px 0 0;font-size:14px;overflow-wrap:anywhere}
+.success{color:var(--green)}.error{color:var(--red)}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.pill{background:#edf4ff;color:#3153a0;padding:7px 11px;border-radius:30px;font-size:12px;font-weight:700}
+#timer{background:#fff5df;color:#8a5700;text-align:center;padding:12px;border-radius:12px;font-size:20px;font-weight:800;margin:14px 0}
+.question{padding:16px 0;border-bottom:1px solid #e8edf5}
+.question:last-child{border:0}
+.question p{font-weight:700;margin:0 0 10px}
+.option{display:flex;align-items:center;gap:9px;background:#f5f7fc;padding:11px 12px;border-radius:10px;margin:7px 0;font-weight:450}
+.option input{width:auto;margin:0;accent-color:var(--blue)}
+.statgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:#f3f6fc;padding:14px;border-radius:13px;text-align:center}
+.stat strong{display:block;font-size:23px}
+.review{padding:13px 0;border-bottom:1px solid #e8edf5;font-size:14px;line-height:1.5}
+.good{color:var(--green);font-weight:750}.bad{color:var(--red);font-weight:750}
+footer{text-align:center;color:#8993a8;padding:10px 15px 28px;font-size:12px}
+@media(min-width:600px){.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.statgrid{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
-
 <header>
-<h1>AMAN MOCK TEST</h1>
-<p>Learn • Practice • Test • Improve</p>
+  <span class="tag">UP BOARD • NCERT LEVEL</span>
+  <h1>AMAN MOCK TEST</h1>
+  <p>Learn • Practice • Test • Improve</p>
 </header>
-
-<section class="card" id="auth">
-<h2>Student Registration</h2>
-<label>Full Name</label>
-<input id="name" placeholder="Enter your name">
-<label>Select Board</label>
-<select id="board">
-<option>UP Board</option>
-</select>
-<label>Select Class</label>
-<select id="className">
-<option value="">Choose Class</option>
-<option>Class 9</option>
-<option>Class 10</option>
-<option>Class 11</option>
-<option>Class 12</option>
-</select>
-<label>Email</label>
-<input id="email" type="email" placeholder="Email">
-<label>Password</label>
-<input id="password" type="password" placeholder="At least 6 characters">
-<button id="registerBtn">CREATE ACCOUNT</button>
-<button id="loginBtn">LOGIN</button>
-<p id="authMessage"></p>
+<main>
+<section class="panel" id="authPanel">
+  <h2>🎓 Student Account</h2>
+  <p class="note">Create your own account, or log in with the email and password you registered with.</p>
+  <label for="fullName">Full name (for new account)</label>
+  <input id="fullName" autocomplete="name" placeholder="Enter your full name">
+  <div class="two">
+    <div><label for="board">Board</label><select id="board"><option>UP Board</option></select></div>
+    <div><label for="regClass">Class</label><select id="regClass"><option value="">Select class</option><option>Class 9</option><option>Class 10</option><option>Class 11</option><option>Class 12</option></select></div>
+  </div>
+  <label for="email">Email</label>
+  <input id="email" type="email" autocomplete="email" placeholder="Enter email">
+  <label for="password">Password</label>
+  <input id="password" type="password" autocomplete="current-password" placeholder="At least 6 characters">
+  <button id="registerBtn">CREATE ACCOUNT</button>
+  <button id="loginBtn" class="secondary">LOGIN</button>
+  <p id="authMessage" class="message" aria-live="polite"></p>
 </section>
 
-<section class="card hidden" id="dashboard">
-<h2>Student Dashboard</h2>
-<p id="welcome"></p>
-<label>Select Class</label>
-<select id="classSelect">
-<option>Class 9</option>
-<option>Class 10</option>
-<option>Class 11</option>
-<option>Class 12</option>
-</select>
-<label>Select Subject</label>
-<select id="subjectSelect"></select>
-<button id="startBtn">START MOCK TEST</button>
-<button id="logoutBtn">LOGOUT</button>
+<section class="panel hidden" id="dashboard">
+  <h2>📚 Student Dashboard</h2>
+  <p id="welcome"></p>
+  <div class="pills"><span class="pill">UP BOARD</span><span class="pill">NCERT LEVEL</span><span class="pill">MCQ PRACTICE</span></div>
+  <label for="classSelect">Select class</label>
+  <select id="classSelect"><option>Class 9</option><option>Class 10</option><option>Class 11</option><option>Class 12</option></select>
+  <label for="subjectSelect">Select subject</label>
+  <select id="subjectSelect"></select>
+  <p class="note">Demo question bank is included below. You can add more questions later.</p>
+  <button id="startBtn">START MOCK TEST</button>
+  <button id="logoutBtn" class="secondary">LOGOUT</button>
+  <p id="dashMessage" class="message"></p>
 </section>
 
-<section class="card hidden" id="test">
-<h2>Online Mock Test</h2>
-<p id="testInfo"></p>
-<div id="timer">30:00</div>
-<div id="questions"></div>
-<button id="submitBtn">SUBMIT TEST</button>
+<section class="panel hidden" id="testPanel">
+  <h2>✍️ Mock Test</h2>
+  <p id="testInfo" class="note"></p>
+  <div id="timer">30:00</div>
+  <div id="questions"></div>
+  <button id="submitBtn">SUBMIT TEST</button>
 </section>
 
-<section class="card hidden" id="result">
-<h2>🏆 Your Result</h2>
-<h3 id="resultName"></h3>
-<div class="result-box">
-<h1 id="marks"></h1>
-<p>Total Score</p>
-</div>
-<div class="result-box">
-<p id="correctCount"></p>
-<p id="wrongCount"></p>
-<p id="unattemptedCount"></p>
-<p id="percentage"></p>
-</div>
-<h3>Answer Review</h3>
-<div id="answerReview"></div>
-<p id="saveMessage"></p>
-<button id="backBtn">BACK TO DASHBOARD</button>
+<section class="panel hidden" id="resultPanel">
+  <h2>🏆 Test Result</h2>
+  <p id="resultName"></p>
+  <div class="statgrid">
+    <div class="stat"><strong id="score">0/0</strong><span>Score</span></div>
+    <div class="stat"><strong id="rightCount">0</strong><span>Correct</span></div>
+    <div class="stat"><strong id="wrongCount">0</strong><span>Wrong</span></div>
+    <div class="stat"><strong id="percent">0%</strong><span>Percentage</span></div>
+  </div>
+  <p id="skipCount" class="note"></p>
+  <h3>Answer Review</h3>
+  <div id="answerReview"></div>
+  <p id="saveMessage" class="message"></p>
+  <button id="backBtn">BACK TO DASHBOARD</button>
 </section>
-
-<footer>© 2026 AMAN MOCK TEST</footer>
+</main>
+<footer>© 2026 AMAN MOCK TEST • Practice honestly, improve daily</footer>
 
 <script type="module">
-import {initializeApp}
-from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {
-getAuth,createUserWithEmailAndPassword,
-signInWithEmailAndPassword,onAuthStateChanged,signOut
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {
-getFirestore,doc,setDoc,getDoc,addDoc,
-collection,serverTimestamp
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,doc,setDoc,getDoc,addDoc,collection,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
-apiKey:"AIzaSyD8mXts-F3McVfP2ooL91iCFJKO0LDUeSc",
-authDomain:"aman-mock-test.firebaseapp.com",
-projectId:"aman-mock-test",
-storageBucket:"aman-mock-test.firebasestorage.app",
-messagingSenderId:"131922726836",
-appId:"1:131922726836:web:b52a1a800407b7042a6ce1",
-measurementId:"G-3NM5RKDM0P"
+  apiKey:"AIzaSyD8mXts-F3McVfP2ooL91iCFJKO0LDUeSc",
+  authDomain:"aman-mock-test.firebaseapp.com",
+  projectId:"aman-mock-test",
+  storageBucket:"aman-mock-test.firebasestorage.app",
+  messagingSenderId:"131922726836",
+  appId:"1:131922726836:web:b52a1a800407b7042a6ce1",
+  measurementId:"G-3NM5RKDM0P"
 };
 
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const db=getFirestore(app);
 const $=id=>document.getElementById(id);
-
-let currentUser=null,studentData=null;
-let questions=[],seconds=1800,clock=null,submitting=false;
-
-const subjects={
-"Class 9":["Maths","Science","English","Hindi"],
-"Class 10":["Maths","Science","English","Hindi"],
-"Class 11":["Physics","Chemistry","Maths","English","Hindi"],
-"Class 12":["Physics","Chemistry","Maths","English","Hindi"]
+const classSubjects={
+ "Class 9":["Maths","Science","English","Hindi"],
+ "Class 10":["Maths","Science","English","Hindi"],
+ "Class 11":["Physics","Chemistry","Maths","English","Hindi"],
+ "Class 12":["Physics","Chemistry","Maths","English","Hindi"]
 };
 
-// Temporary sample bank. Replace with the complete subject-wise bank.
-
-const bank = {
-"Class 9": {
-"Maths": [
-{q:"Which of the following is an irrational number?",a:["2","3","√2","4"],c:2},
-{q:"The degree of a polynomial 5x³ + 2x + 1 is:",a:["1","2","3","5"],c:2},
-{q:"The coordinates of origin are:",a:["(1,0)","(0,1)","(0,0)","(1,1)"],c:2},
-{q:"A linear equation in two variables has:",a:["One solution","Two solutions","Infinitely many solutions","No solution"],c:2},
+/* Each question: q = question, a = four options, c = correct option index (0 to 3). */
+const bank={
+"Class 9":{
+"Maths":[
+{q:"Which is an irrational number?",a:["2","3","√2","4"],c:2},
+{q:"The degree of 5x³ + 2x + 1 is:",a:["1","2","3","5"],c:2},
+{q:"The coordinates of the origin are:",a:["(1,0)","(0,1)","(0,0)","(1,1)"],c:2},
 {q:"The sum of angles of a triangle is:",a:["90°","180°","270°","360°"],c:1},
-{q:"A quadrilateral has how many sides?",a:["3","4","5","6"],c:1},
-{q:"The square of 12 is:",a:["124","144","122","164"],c:1},
-{q:"The cube of 3 is:",a:["9","18","27","36"],c:2},
-{q:"The value of π is approximately:",a:["2.14","3.14","4.14","1.14"],c:1},
-{q:"The area of a rectangle is:",a:["l+b","2(l+b)","l×b","l/b"],c:2},
-{q:"A triangle with all equal sides is:",a:["Scalene","Isosceles","Equilateral","Right"],c:2},
-{q:"The value of 2⁴ is:",a:["8","12","16","32"],c:2},
-{q:"The perimeter of a square of side 5 cm is:",a:["10 cm","15 cm","20 cm","25 cm"],c:2},
-{q:"Which is a prime number?",a:["9","15","17","21"],c:2},
-{q:"The additive identity is:",a:["1","0","-1","10"],c:1},
-{q:"The multiplicative identity is:",a:["0","1","-1","2"],c:1},
-{q:"The value of √81 is:",a:["7","8","9","10"],c:2},
-{q:"An angle of 90° is called:",a:["Acute","Obtuse","Right","Straight"],c:2},
-{q:"The volume of a cube of side a is:",a:["a²","4a","6a²","a³"],c:3},
-{q:"The probability of an impossible event is:",a:["0","1","1/2","2"],c:0}
+{q:"The square of 12 is:",a:["124","144","122","164"],c:1}
 ],
-"Science": [
+"Science":[
 {q:"The basic unit of life is:",a:["Tissue","Cell","Organ","Atom"],c:1},
 {q:"Who discovered the cell?",a:["Newton","Robert Hooke","Einstein","Darwin"],c:1},
 {q:"The powerhouse of the cell is:",a:["Nucleus","Ribosome","Mitochondria","Vacuole"],c:2},
-{q:"Which tissue transports water in plants?",a:["Phloem","Xylem","Epidermis","Muscle"],c:1},
 {q:"The SI unit of force is:",a:["Joule","Newton","Watt","Pascal"],c:1},
-{q:"Speed is equal to:",a:["Distance × Time","Distance / Time","Time / Distance","Mass × Acceleration"],c:1},
-{q:"The SI unit of work is:",a:["Newton","Joule","Watt","Metre"],c:1},
-{q:"Which gas is essential for respiration?",a:["Nitrogen","Oxygen","Hydrogen","Carbon dioxide"],c:1},
-{q:"The chemical formula of water is:",a:["CO₂","H₂O","O₂","NaCl"],c:1},
-{q:"The smallest particle of an element is:",a:["Cell","Atom","Tissue","Molecule"],c:1},
-{q:"Which of these is a pure substance?",a:["Air","Milk","Gold","Soil"],c:2},
-{q:"The boiling point of water at normal pressure is:",a:["0°C","50°C","100°C","150°C"],c:2},
-{q:"Which planet is known as the Red Planet?",a:["Venus","Mars","Jupiter","Saturn"],c:1},
-{q:"The natural satellite of Earth is:",a:["Sun","Moon","Mars","Venus"],c:1},
-{q:"Which organ pumps blood?",a:["Lungs","Brain","Heart","Kidney"],c:2},
-{q:"The process by which plants make food is:",a:["Respiration","Photosynthesis","Digestion","Transpiration"],c:1},
-{q:"Which vitamin is produced in skin in sunlight?",a:["Vitamin A","Vitamin B","Vitamin C","Vitamin D"],c:3},
-{q:"The SI unit of temperature is:",a:["Celsius","Kelvin","Fahrenheit","Joule"],c:1},
-{q:"Sound cannot travel through:",a:["Air","Water","Steel","Vacuum"],c:3},
-{q:"Which force pulls objects towards Earth?",a:["Friction","Magnetic","Gravitational","Muscular"],c:2}
+{q:"The chemical formula of water is:",a:["CO₂","H₂O","O₂","NaCl"],c:1}
 ],
-"English": [
-{q:"Choose the plural of 'Child'.",a:["Childs","Children","Childes","Childrens"],c:1},
-{q:"Choose the opposite of 'Hot'.",a:["Warm","Cold","Heat","Fire"],c:1},
-{q:"Choose the synonym of 'Happy'.",a:["Sad","Glad","Angry","Weak"],c:1},
-{q:"Identify the noun: 'Ravi plays cricket.'",a:["Plays","Ravi","Cricket only","The"],c:1},
+"English":[
+{q:"Choose the plural of 'child'.",a:["Childs","Children","Childes","Childrens"],c:1},
+{q:"Opposite of 'hot' is:",a:["Warm","Cold","Heat","Fire"],c:1},
 {q:"Choose the correct article: ___ apple.",a:["A","An","The only","No article"],c:1},
-{q:"Past tense of 'Go' is:",a:["Goed","Gone","Went","Going"],c:2},
-{q:"Choose the correct spelling:",a:["Beautifull","Beautiful","Beutiful","Beautifal"],c:1},
-{q:"Which is a pronoun?",a:["Book","He","Run","Good"],c:1},
-{q:"The opposite of 'Ancient' is:",a:["Old","Modern","Past","Early"],c:1},
-{q:"Choose the correct verb: She ___ to school.",a:["go","goes","going","gone"],c:1},
-{q:"Which is an adjective?",a:["Beautiful","Quickly","Run","He"],c:0},
-{q:"The plural of 'Mouse' is:",a:["Mouses","Mice","Mouse","Mices"],c:1},
-{q:"Choose the synonym of 'Begin'.",a:["End","Start","Stop","Close"],c:1},
-{q:"Identify the adverb: 'He runs quickly.'",a:["He","Runs","Quickly","None"],c:2},
-{q:"The opposite of 'Brave' is:",a:["Strong","Cowardly","Bold","Fearless"],c:1},
-{q:"Choose the correct preposition: The book is ___ the table.",a:["On","At","By","From"],c:0},
-{q:"Which punctuation mark ends a question?",a:["Full stop","Comma","Question mark","Colon"],c:2},
-{q:"Present continuous: I ___ reading.",a:["am","is","are","be"],c:0},
-{q:"The feminine of 'King' is:",a:["Princess","Queen","Lady","Duchess"],c:1},
-{q:"Choose the correct sentence:",a:["He are a boy.","He is a boy.","He am a boy.","He be a boy."],c:1}
+{q:"Past tense of 'go' is:",a:["Goed","Gone","Went","Going"],c:2},
+{q:"Which is a pronoun?",a:["Book","He","Run","Good"],c:1}
 ],
-"Hindi": [
-{q:"'सूर्य' का पर्यायवाची शब्द है:",a:["रवि","जल","पवन","धरती"],c:0},
-{q:"'दिन' का विलोम शब्द है:",a:["सुबह","रात","समय","प्रकाश"],c:1},
+"Hindi":[
+{q:"'सूर्य' का पर्यायवाची है:",a:["रवि","जल","पवन","धरती"],c:0},
+{q:"'दिन' का विलोम है:",a:["सुबह","रात","समय","प्रकाश"],c:1},
 {q:"'कमल' का पर्यायवाची है:",a:["पंकज","पर्वत","आकाश","नदी"],c:0},
-{q:"'सत्य' का विलोम है:",a:["सही","असत्य","न्याय","धर्म"],c:1},
 {q:"भाषा की सबसे छोटी ध्वनि इकाई है:",a:["शब्द","वर्ण","वाक्य","पद"],c:1},
-{q:"'विद्यालय' का संधि-विच्छेद है:",a:["विद्या + आलय","विद + यालय","वि + द्यालय","विद्य + आलय"],c:0},
-{q:"'राजपुत्र' में कौन सा समास है?",a:["द्वंद्व","तत्पुरुष","बहुव्रीहि","अव्ययीभाव"],c:1},
-{q:"'आँखों का तारा' मुहावरे का अर्थ है:",a:["बहुत प्रिय","बहुत दूर","बहुत तेज","बहुत दुखी"],c:0},
-{q:"'जो पढ़ता है' के लिए एक शब्द है:",a:["लेखक","पाठक","गायक","नायक"],c:1},
-{q:"हिंदी दिवस कब मनाया जाता है?",a:["15 अगस्त","14 सितंबर","26 जनवरी","2 अक्टूबर"],c:1},
-{q:"'जल' का पर्यायवाची है:",a:["नीर","अग्नि","वायु","धरा"],c:0},
-{q:"'लाभ' का विलोम है:",a:["धन","हानि","वृद्धि","सुख"],c:1},
-{q:"संज्ञा किसका नाम बताती है?",a:["केवल काम","नाम","गुण","रीति"],c:1},
-{q:"'सुंदर' शब्द है:",a:["संज्ञा","सर्वनाम","विशेषण","क्रिया"],c:2},
-{q:"'राम खेलता है' वाक्य में क्रिया है:",a:["राम","खेलता है","है राम","कोई नहीं"],c:1},
-{q:"'नदी' का बहुवचन है:",a:["नदियाँ","नदीयाँ","नदिय","नदीयों"],c:0},
-{q:"'अंधकार' का विलोम है:",a:["रात","प्रकाश","छाया","काला"],c:1},
-{q:"'पुस्तक' का लिंग है:",a:["पुल्लिंग","स्त्रीलिंग","उभयलिंग","कोई नहीं"],c:1},
-{q:"'नाक कटना' मुहावरे का अर्थ है:",a:["अपमान होना","बीमार होना","खुश होना","भाग जाना"],c:0},
-{q:"हिंदी भाषा की लिपि है:",a:["रोमन","देवनागरी","गुरुमुखी","उर्दू"],c:1},
+{q:"'सुंदर' शब्द है:",a:["संज्ञा","सर्वनाम","विशेषण","क्रिया"],c:2}
 ]
-},            
-"Class 10": {
-"Maths": [
-{q:"The zero of polynomial x - 5 is:",a:["0","5","-5","1"],c:1},
-{q:"The degree of polynomial 3x² + 2x + 1 is:",a:["1","2","3","0"],c:1},
-{q:"The discriminant of ax² + bx + c is:",a:["b²-4ac","b²+4ac","a²-4bc","b-4ac"],c:0},
-{q:"The roots of x² - 9 = 0 are:",a:["3,3","-3,-3","3,-3","0,9"],c:2},
-{q:"The common difference of AP 2,5,8,11 is:",a:["2","3","4","5"],c:1},
-{q:"The 10th term of AP 1,2,3,4,... is:",a:["9","10","11","12"],c:1},
-{q:"The distance formula is:",a:["√((x₂-x₁)²+(y₂-y₁)²)","x+y","xy","x-y"],c:0},
-{q:"The midpoint of (0,0) and (4,4) is:",a:["(1,1)","(2,2)","(4,4)","(0,4)"],c:1},
+},
+"Class 10":{
+"Maths":[
+{q:"The zero of polynomial x − 5 is:",a:["0","5","−5","1"],c:1},
+{q:"The degree of 3x² + 2x + 1 is:",a:["1","2","3","0"],c:1},
+{q:"The discriminant of ax² + bx + c is:",a:["b²−4ac","b²+4ac","a²−4bc","b−4ac"],c:0},
+{q:"The common difference of AP 2, 5, 8, 11 is:",a:["2","3","4","5"],c:1},
 {q:"sin 30° equals:",a:["1","0","1/2","√3/2"],c:2},
-{q:"cos 60° equals:",a:["1/2","1","0","√3"],c:0},
-{q:"tan 45° equals:",a:["0","1","√3","1/2"],c:1},
-{q:"The value of sin²θ + cos²θ is:",a:["0","2","1","-1"],c:2},
-{q:"The circumference of a circle is:",a:["πr²","2πr","πd²","r²"],c:1},
-{q:"The area of a circle is:",a:["2πr","πr²","πd","4πr²"],c:1},
-{q:"The volume of a cylinder is:",a:["πr²h","2πrh","πrh","πr³"],c:0},
-{q:"The total surface area of a sphere is:",a:["πr²","2πr²","3πr²","4πr²"],c:3},
-{q:"The probability of a sure event is:",a:["0","1","1/2","2"],c:1},
-{q:"The mean of 2,4,6 is:",a:["2","3","4","6"],c:2},
-{q:"The HCF of 12 and 18 is:",a:["3","6","9","12"],c:1},
-{q:"A tangent to a circle is perpendicular to the radius at:",a:["Centre","Point of contact","Any point","None"],c:1}
+{q:"The value of sin²θ + cos²θ is:",a:["0","2","1","−1"],c:2},
+{q:"The area of a circle is:",a:["2πr","πr²","πd","4πr²"],c:1}
 ],
-"Science": [
+"Science":[
 {q:"The SI unit of electric current is:",a:["Volt","Ampere","Ohm","Watt"],c:1},
-{q:"The SI unit of resistance is:",a:["Ampere","Volt","Ohm","Joule"],c:2},
 {q:"Ohm's law is:",a:["V=IR","P=VI","I=Q/t","F=ma"],c:0},
 {q:"Which mirror is used as a rear-view mirror?",a:["Plane","Concave","Convex","None"],c:2},
-{q:"The power of a lens is measured in:",a:["Metre","Dioptre","Watt","Joule"],c:1},
-{q:"The image formed by a plane mirror is:",a:["Real","Virtual and erect","Inverted","Diminished"],c:1},
-{q:"The chemical formula of baking soda is:",a:["NaCl","NaHCO₃","CaCO₃","HCl"],c:1},
 {q:"The pH of a neutral solution is:",a:["0","5","7","14"],c:2},
-{q:"An acid turns blue litmus:",a:["Red","Green","Blue","Yellow"],c:0},
-{q:"The chemical formula of washing soda is:",a:["Na₂CO₃·10H₂O","NaCl","CaO","H₂SO₄"],c:0},
-{q:"Which gas is released during photosynthesis?",a:["Carbon dioxide","Oxygen","Nitrogen","Hydrogen"],c:1},
-{q:"The functional unit of the kidney is:",a:["Neuron","Nephron","Alveoli","Villus"],c:1},
-{q:"Which part of the brain controls balance?",a:["Cerebrum","Cerebellum","Medulla","Spinal cord"],c:1},
-{q:"The male reproductive part of a flower is:",a:["Pistil","Stamen","Petal","Sepal"],c:1},
-{q:"Which hormone regulates blood sugar?",a:["Insulin","Thyroxine","Adrenaline","Estrogen"],c:0},
-{q:"The process of breaking down glucose is called:",a:["Respiration","Transpiration","Photosynthesis","Excretion"],c:0},
-{q:"Which metal is liquid at room temperature?",a:["Iron","Copper","Mercury","Aluminium"],c:2},
-{q:"The main ore of aluminium is:",a:["Haematite","Bauxite","Cinnabar","Galena"],c:1},
-{q:"The process of depositing a layer of metal using electricity is:",a:["Corrosion","Electroplating","Distillation","Crystallisation"],c:1},
-{q:"Which of these is a renewable source of energy?",a:["Coal","Petroleum","Solar energy","Natural gas"],c:2}
+{q:"The formula of baking soda is:",a:["NaCl","NaHCO₃","CaCO₃","HCl"],c:1},
+{q:"The functional unit of kidney is:",a:["Neuron","Nephron","Alveoli","Villus"],c:1},
+{q:"Which gas is released during photosynthesis?",a:["Carbon dioxide","Oxygen","Nitrogen","Hydrogen"],c:1}
 ],
-"English": [
-{q:"Choose the correct passive voice: He writes a letter.",a:["A letter is written by him.","A letter was written by him.","A letter has written.","A letter writes him."],c:0},
-{q:"Choose the correct indirect speech: He said, 'I am happy.'",a:["He said that he was happy.","He said that I am happy.","He says he was happy.","He said he is happy."],c:0},
-{q:"Choose the synonym of 'Abundant'.",a:["Scarce","Plentiful","Little","Empty"],c:1},
-{q:"Choose the antonym of 'Expand'.",a:["Increase","Extend","Contract","Enlarge"],c:2},
-{q:"Choose the correct article: He is ___ honest man.",a:["a","an","the","no article"],c:1},
-{q:"Choose the correct tense: She ___ here since 2020.",a:["lives","lived","has lived","is living"],c:2},
-{q:"Identify the adjective: It is a beautiful flower.",a:["It","Is","Beautiful","Flower"],c:2},
-{q:"Choose the correct preposition: He is good ___ English.",a:["in","at","on","for"],c:1},
-{q:"The plural of 'Analysis' is:",a:["Analysises","Analysis","Analyses","Analysi"],c:2},
-{q:"Choose the correctly spelt word:",a:["Environment","Enviroment","Envirnoment","Environmant"],c:0},
-{q:"A person who teaches is a:",a:["Doctor","Teacher","Farmer","Driver"],c:1},
-{q:"Choose the correct conjunction: Work hard ___ you will succeed.",a:["but","or","and","because"],c:2},
-{q:"The opposite of 'Victory' is:",a:["Success","Defeat","Win","Courage"],c:1},
-{q:"Choose the correct question tag: You are a student, ___?",a:["are you","aren't you","isn't it","don't you"],c:1},
-{q:"Identify the adverb: She sings sweetly.",a:["She","Sings","Sweetly","None"],c:2},
-{q:"The past participle of 'Write' is:",a:["Wrote","Written","Writing","Writes"],c:1},
-{q:"Choose the correct sentence:",a:["Neither Ram nor Shyam are here.","Neither Ram nor Shyam is here.","Neither Ram or Shyam is here.","Neither Ram nor Shyam were here."],c:1},
-{q:"'A stitch in time saves nine' is a:",a:["Noun","Proverb","Verb","Pronoun"],c:1},
-{q:"The noun form of 'Decide' is:",a:["Decisive","Decision","Deciding","Decided"],c:1},
-{q:"Choose the antonym of 'Generous'.",a:["Kind","Helpful","Selfish","Gentle"],c:2}
+"English":[
+{q:"Passive voice of 'He writes a letter' is:",a:["A letter is written by him.","A letter was written by him.","A letter has written.","A letter writes him."],c:0},
+{q:"He said, 'I am happy.' Indirect speech:",a:["He said that he was happy.","He said that I am happy.","He says he was happy.","He said he is happy."],c:0},
+{q:"Synonym of 'abundant' is:",a:["Scarce","Plentiful","Little","Empty"],c:1},
+{q:"Antonym of 'expand' is:",a:["Increase","Extend","Contract","Enlarge"],c:2},
+{q:"Choose the correct article: He is ___ honest man.",a:["a","an","the","no article"],c:1}
 ],
-"Hindi": [
-{q:"'आकाश' का पर्यायवाची शब्द है:",a:["गगन","पाताल","धरती","सागर"],c:0},
-{q:"'उन्नति' का विलोम शब्द है:",a:["प्रगति","अवनति","विकास","सफलता"],c:1},
+"Hindi":[
+{q:"'आकाश' का पर्यायवाची है:",a:["गगन","पाताल","धरती","सागर"],c:0},
+{q:"'उन्नति' का विलोम है:",a:["प्रगति","अवनति","विकास","सफलता"],c:1},
 {q:"'जो कभी न मरे' के लिए एक शब्द है:",a:["अमर","अज्ञानी","अल्पज्ञ","निर्बल"],c:0},
-{q:"'दशानन' में कौन सा समास है?",a:["द्वंद्व","बहुव्रीहि","अव्ययीभाव","कर्मधारय"],c:1},
-{q:"'विद्यालय' का संधि-विच्छेद है:",a:["विद्या + आलय","विद + यालय","वि + द्यालय","विद्य + आलय"],c:0},
-{q:"'नाक में दम करना' मुहावरे का अर्थ है:",a:["परेशान करना","खुश करना","सम्मान करना","डरना"],c:0},
-{q:"'नीलकमल' में कौन सा समास है?",a:["कर्मधारय","द्वंद्व","बहुव्रीहि","अव्ययीभाव"],c:0},
-{q:"'सज्जन' का विलोम है:",a:["सुजन","दुर्जन","महाजन","जन"],c:1},
-{q:"'जलज' का अर्थ है:",a:["मछली","कमल","बादल","नदी"],c:1},
-{q:"हिंदी साहित्य के आदिकाल को किस नाम से भी जाना जाता है?",a:["भक्तिकाल","वीरगाथा काल","रीतिकाल","आधुनिक काल"],c:1},
-{q:"'रामचरितमानस' के रचयिता कौन हैं?",a:["सूरदास","तुलसीदास","कबीरदास","बिहारी"],c:1},
-{q:"'सूरसागर' के रचयिता हैं:",a:["सूरदास","तुलसीदास","प्रेमचंद","महादेवी वर्मा"],c:0},
-{q:"'गोदान' उपन्यास के लेखक हैं:",a:["जयशंकर प्रसाद","प्रेमचंद","निराला","पंत"],c:1},
-{q:"'करुण रस' का स्थायी भाव है:",a:["रति","शोक","क्रोध","हास"],c:1},
-{q:"'वीर रस' का स्थायी भाव है:",a:["उत्साह","शोक","भय","घृणा"],c:0},
-{q:"'चरण-कमल' में कौन सा अलंकार है?",a:["उपमा","रूपक","अनुप्रास","यमक"],c:1},
-{q:"'चाँद सा मुख' में कौन सा अलंकार है?",a:["रूपक","उपमा","यमक","श्लेष"],c:1},
-{q:"'पवन' का पर्यायवाची है:",a:["अनिल","अनल","नीर","धरा"],c:0},
-{q:"'आँख' का तत्सम शब्द है:",a:["अक्षि","नेत्री","अंख","लोचन"],c:0},
-{q:"'महोत्सव' का संधि-विच्छेद है:",a:["महा + उत्सव","महो + उत्सव","महत + उत्सव","महा + त्सव"],c:0}
+{q:"'रामचरितमानस' के रचयिता हैं:",a:["सूरदास","तुलसीदास","कबीरदास","बिहारी"],c:1},
+{q:"'करुण रस' का स्थायी भाव है:",a:["रति","शोक","क्रोध","हास"],c:1}
 ]
-            }
-                     
-
-function show(id){
-["auth","dashboard","test","result"].forEach(x=>
-$(x).classList.add("hidden"));
-$(id).classList.remove("hidden");
+},
+"Class 11":{
+"Physics":[
+{q:"The SI unit of force is:",a:["Joule","Newton","Watt","Pascal"],c:1},
+{q:"The dimensional formula of velocity is:",a:["[LT⁻¹]","[LT⁻²]","[MLT⁻¹]","[L²T⁻¹]"],c:0},
+{q:"The slope of a velocity-time graph gives:",a:["Distance","Displacement","Acceleration","Force"],c:2}
+],
+"Chemistry":[
+{q:"The atomic number is equal to the number of:",a:["Neutrons","Protons","Nucleons","Shells"],c:1},
+{q:"The pH of a neutral solution at 25°C is:",a:["0","7","10","14"],c:1},
+{q:"One mole contains approximately:",a:["6.022×10²³ particles","3×10⁸ particles","9.8 particles","10² particles"],c:0}
+],
+"Maths":[
+{q:"The value of sin²θ + cos²θ is:",a:["0","1","2","−1"],c:1},
+{q:"The number of subsets of a set with 3 elements is:",a:["3","6","8","9"],c:2},
+{q:"The derivative of x² is:",a:["x","2x","x³","2"],c:1}
+],
+"English":[
+{q:"A person, place or thing is named by a:",a:["Verb","Noun","Adverb","Preposition"],c:1},
+{q:"Choose the correct form: She ___ to school daily.",a:["go","goes","going","gone"],c:1},
+{q:"The opposite of 'ancient' is:",a:["Old","Modern","Historic","Past"],c:1}
+],
+"Hindi":[
+{q:"'अंधकार' का विलोम है:",a:["रात्रि","प्रकाश","छाया","काला"],c:1},
+{q:"'कमल' का पर्यायवाची है:",a:["पंकज","पवन","अनल","नीर"],c:0},
+{q:"संज्ञा किसका बोध कराती है?",a:["नाम","काम","गुण","रीति"],c:0}
+]
+},
+"Class 12":{
+"Physics":[
+{q:"The SI unit of electric charge is:",a:["Ampere","Coulomb","Volt","Ohm"],c:1},
+{q:"The SI unit of electric potential is:",a:["Volt","Watt","Tesla","Farad"],c:0},
+{q:"The SI unit of magnetic field is:",a:["Tesla","Weber","Henry","Ohm"],c:0}
+],
+"Chemistry":[
+{q:"The unit of molarity is:",a:["mol L⁻¹","mol kg⁻¹","g L⁻¹","kg mol⁻¹"],c:0},
+{q:"The oxidation state of oxygen in most compounds is:",a:["+1","−1","−2","+2"],c:2},
+{q:"The functional group of alcohols is:",a:["−CHO","−COOH","−OH","−NH₂"],c:2}
+],
+"Maths":[
+{q:"The derivative of sin x is:",a:["cos x","−cos x","sin x","−sin x"],c:0},
+{q:"The value of determinant |1 0; 0 1| is:",a:["0","1","2","−1"],c:1},
+{q:"The integral of 1 with respect to x is:",a:["1","x + C","x² + C","0"],c:1}
+],
+"English":[
+{q:"A short account of a person's life written by another person is:",a:["Autobiography","Biography","Diary","Novel"],c:1},
+{q:"Choose the correct passive voice: They are playing cricket.",a:["Cricket is being played by them.","Cricket was played by them.","Cricket has played.","Cricket is played them."],c:0},
+{q:"The synonym of 'commence' is:",a:["Finish","Begin","Close","Stop"],c:1}
+],
+"Hindi":[
+{q:"'निराशा' का विलोम है:",a:["हताशा","आशा","दुःख","क्रोध"],c:1},
+{q:"'पवन' का पर्यायवाची है:",a:["अनिल","अनल","नीर","धरा"],c:0},
+{q:"'गोदान' के लेखक हैं:",a:["प्रेमचंद","निराला","पंत","प्रसाद"],c:0}
+]
 }
+};
 
+let currentUser=null,studentData=null,questions=[],seconds=1800,clock=null,submitting=false;
+function show(panelId){
+ ["authPanel","dashboard","testPanel","resultPanel"].forEach(id=>$(id).classList.add("hidden"));
+ $(panelId).classList.remove("hidden");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function message(id,text,kind=""){
+ $(id).textContent=text;
+ $(id).className="message "+kind;
+}
 function updateSubjects(){
-const cls=$("classSelect").value;
-$("subjectSelect").innerHTML=subjects[cls]
-.map(s=>`<option>${s}</option>`).join("");
+ const cls=$("classSelect").value;
+ $("subjectSelect").innerHTML=(classSubjects[cls]||[]).map(s=>`<option value="${s}">${s}</option>`).join("");
 }
-
-$("classSelect").onchange=updateSubjects;
+$("classSelect").addEventListener("change",updateSubjects);
 updateSubjects();
 
-$("registerBtn").onclick=async()=>{
-const name=$("name").value.trim();
-const cls=$("className").value;
-const email=$("email").value.trim();
-const password=$("password").value;
-if(!name||!cls||!email||!password){
-$("authMessage").textContent="Please fill all fields.";
-return;
-}
-if(password.length<6){
-$("authMessage").textContent="Password must have 6 characters.";
-return;
-}
-$("registerBtn").disabled=true;
-try{
-const cred=await createUserWithEmailAndPassword(auth,email,password);
-await setDoc(doc(db,"students",cred.user.uid),{
-name,board:"UP Board",className:cls,email,
-createdAt:serverTimestamp()
+$("registerBtn").addEventListener("click",async()=>{
+ const name=$("fullName").value.trim(),cls=$("regClass").value,email=$("email").value.trim(),password=$("password").value;
+ if(!name||!cls||!email||!password){message("authMessage","Please fill name, class, email and password.","error");return;}
+ if(password.length<6){message("authMessage","Firebase password must contain at least 6 characters.","error");return;}
+ $("registerBtn").disabled=true;
+ try{
+  const credential=await createUserWithEmailAndPassword(auth,email,password);
+  await setDoc(doc(db,"students",credential.user.uid),{name,board:"UP Board",className:cls,email,createdAt:serverTimestamp()});
+  message("authMessage","Account created successfully. Opening dashboard...","success");
+ }catch(error){message("authMessage",error.message,"error");}
+ finally{$("registerBtn").disabled=false;}
 });
-$("authMessage").textContent="Account created!";
-}catch(e){$("authMessage").textContent=e.message;}
-$("registerBtn").disabled=false;
-};
-
-$("loginBtn").onclick=async()=>{
-try{
-await signInWithEmailAndPassword(auth,
-$("email").value.trim(),$("password").value);
-}catch(e){$("authMessage").textContent=e.message;}
-};
-
+$("loginBtn").addEventListener("click",async()=>{
+ const email=$("email").value.trim(),password=$("password").value;
+ if(!email||!password){message("authMessage","Enter your email and password.","error");return;}
+ $("loginBtn").disabled=true;
+ try{await signInWithEmailAndPassword(auth,email,password);}
+ catch(error){message("authMessage",error.message,"error");}
+ finally{$("loginBtn").disabled=false;}
+});
 onAuthStateChanged(auth,async user=>{
-if(!user){currentUser=null;studentData=null;show("auth");return;}
-currentUser=user;
-try{
-const snap=await getDoc(doc(db,"students",user.uid));
-studentData=snap.exists()?snap.data():{
-name:user.email,board:"UP Board",className:"Class 9"
-};
-$("welcome").textContent="Welcome, "+studentData.name;
-$("classSelect").value=studentData.className||"Class 9";
-updateSubjects();
-show("dashboard");
-}catch(e){
-$("authMessage").textContent=e.message;
-show("auth");
-}
+ if(!user){currentUser=null;studentData=null;show("authPanel");return;}
+ currentUser=user;
+ try{
+  const snap=await getDoc(doc(db,"students",user.uid));
+  studentData=snap.exists()?snap.data():{name:user.email,board:"UP Board",className:"Class 9"};
+  $("welcome").textContent="Welcome, "+(studentData.name||user.email)+"!";
+  $("classSelect").value=studentData.className||"Class 9";
+  updateSubjects();
+  show("dashboard");
+ }catch(error){message("authMessage","Could not load profile: "+error.message,"error");show("authPanel");}
 });
-
-$("logoutBtn").onclick=()=>signOut(auth);
-
-$("startBtn").onclick=()=>{
-const cls=$("classSelect").value;
-const subject=$("subjectSelect").value;
-questions=bank[cls]?.[subject]||[];
-if(questions.length===0){
-alert("Questions for this subject are being prepared. Please try another subject.");
-return;
+$("logoutBtn").addEventListener("click",async()=>{try{await signOut(auth);}catch(e){message("dashMessage",e.message,"error");}});
+function renderQuestions(){
+ $("questions").innerHTML=questions.map((item,index)=>`
+ <div class="question">
+  <p>${index+1}. ${item.q}</p>
+  ${item.a.map((option,j)=>`<label class="option"><input type="radio" name="q${index}" value="${j}"><span>${option}</span></label>`).join("")}
+ </div>`).join("");
 }
-seconds=1800;
-submitting=false;
-$("timer").textContent="30:00";
-$("testInfo").textContent=cls+" | "+subject;
-$("questions").innerHTML=questions.map((q,i)=>`
-<div class="question">
-<b>${i+1}. ${q.q}</b>
-${q.a.map((a,j)=>`
-<label class="option">
-<input type="radio" name="q${i}" value="${j}">
-${a}
-</label>`).join("")}
-</div>`).join("");
-$("submitBtn").disabled=false;
-show("test");
-clearInterval(clock);
-clock=setInterval(()=>{
-seconds--;
-$("timer").textContent="Time Left: "+
-Math.floor(seconds/60)+":"+
-String(seconds%60).padStart(2,"0");
-if(seconds<=0)finishTest();
-},1000);
-};
-
+function updateTimer(){
+ const min=String(Math.floor(seconds/60)).padStart(2,"0");
+ const sec=String(seconds%60).padStart(2,"0");
+ $("timer").textContent=min+":"+sec;
+ if(seconds<=0){finishTest();return;}
+ seconds--;
+}
+$("startBtn").addEventListener("click",()=>{
+ const cls=$("classSelect").value,subject=$("subjectSelect").value;
+ const list=bank[cls]?.[subject];
+ if(!list||!list.length){message("dashMessage","Questions for this subject are not available yet.","error");return;}
+ questions=list;
+ seconds=1800;submitting=false;
+ $("testInfo").textContent=cls+" • "+subject+" • "+questions.length+" questions";
+ renderQuestions();show("testPanel");
+ clearInterval(clock);updateTimer();clock=setInterval(updateTimer,1000);
+});
 async function finishTest(){
-if(submitting||$("test").classList.contains("hidden"))return;
-submitting=true;
-clearInterval(clock);
-$("submitBtn").disabled=true;
-let score=0,wrong=0,unattempted=0,review=[];
-questions.forEach((q,i)=>{
-const selected=document.querySelector(`input[name="q${i}"]:checked`);
-const answer=selected?Number(selected.value):null;
-let status="Unattempted";
-if(answer===null)unattempted++;
-else if(answer===q.c){score++;status="Correct";}
-else{wrong++;status="Wrong";}
-review.push({
-question:q.q,
-yourAnswer:answer===null?"Not answered":q.a[answer],
-correctAnswer:q.a[q.c],status
-});
-});
-const percent=Math.round(score/questions.length*100);
-$("resultName").textContent=studentData.name;
-$("marks").textContent=score+" / "+questions.length;
-$("correctCount").textContent="Correct: "+score;
-$("wrongCount").textContent="Wrong: "+wrong;
-$("unattemptedCount").textContent="Unattempted: "+unattempted;
-$("percentage").textContent="Percentage: "+percent+"%";
-$("answerReview").innerHTML=review.map((r,i)=>`
-<div class="review-item">
-<b>${i+1}. ${r.question}</b>
-<p>Your Answer: ${r.yourAnswer}</p>
-<p>Correct Answer: ${r.correctAnswer}</p>
-<p class="${r.status==="Correct"?"correct":r.status==="Wrong"?"wrong":""}">${r.status}</p>
-</div>`).join("");
-$("saveMessage").textContent="Saving result...";
-show("result");
-try{
-await addDoc(collection(db,"results"),{
-studentId:currentUser.uid,
-studentName:studentData.name,
-className:$("classSelect").value,
-subject:$("subjectSelect").value,
-score,total:questions.length,wrong,unattempted,
-percentage:percent,answers:review,
-createdAt:serverTimestamp()
-});
-$("saveMessage").textContent="Result saved successfully!";
-}catch(e){$("saveMessage").textContent="Could not save: "+e.message;}
-submitting=false;
-$("submitBtn").disabled=false;
+ if(submitting)return;
+ submitting=true;clearInterval(clock);$("submitBtn").disabled=true;
+ let correct=0,wrong=0,unattempted=0;
+ const review=[];
+ questions.forEach((item,index)=>{
+  const selected=document.querySelector(`input[name="q${index}"]:checked`);
+  const answer=selected?Number(selected.value):null;
+  if(answer===null)unattempted++;
+  else if(answer===item.c)correct++;
+  else wrong++;
+  review.push({question:item.q,selected:answer===null?"Not attempted":item.a[answer],correct:item.a[item.c],isCorrect:answer===item.c});
+ });
+ const total=questions.length,percentage=Math.round(correct/total*100);
+ $("resultName").textContent=(studentData?.name||currentUser?.email||"Student")+" • "+$("testInfo").textContent;
+ $("score").textContent=correct+" / "+total;
+ $("rightCount").textContent=correct;$("wrongCount").textContent=wrong;
+ $("percent").textContent=percentage+"%";
+ $("skipCount").textContent="Unattempted: "+unattempted;
+ $("answerReview").innerHTML=review.map((r,i)=>`
+  <div class="review"><b>${i+1}. ${r.question}</b><br>
+  Your answer: ${r.selected}<br>
+  Correct answer: <span class="good">${r.correct}</span><br>
+  <span class="${r.isCorrect?"good":"bad"}">${r.isCorrect?"Correct":"Incorrect / Not attempted"}</span></div>`).join("");
+ show("resultPanel");message("saveMessage","Saving your result...");
+ try{
+  await addDoc(collection(db,"results"),{
+   uid:currentUser.uid,name:studentData?.name||currentUser.email,
+   className:$("classSelect").value,subject:$("subjectSelect").value,
+   total,correct,wrong,unattempted,percentage,answers:review,
+   createdAt:serverTimestamp()
+  });
+  message("saveMessage","Result saved successfully.","success");
+ }catch(error){message("saveMessage","Result shown, but could not save: "+error.message,"error");}
+ $("submitBtn").disabled=false;
 }
-
-$("submitBtn").onclick=finishTest;
-$("backBtn").onclick=()=>show("dashboard");
+$("submitBtn").addEventListener("click",finishTest);
+$("backBtn").addEventListener("click",()=>show("dashboard"));
 </script>
 </body>
 </html>
+
+ 
+
 
