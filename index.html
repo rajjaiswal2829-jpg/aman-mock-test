@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aman Mock Test</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#eef3fa;color:#17233b}
+header{background:#142d50;color:white;text-align:center;padding:25px 12px}
+header h1{margin:0;font-size:27px}
+header p{color:#c9dcf5}
+.container{max-width:650px;margin:22px auto;padding:15px}
+.card{background:white;padding:22px;border-radius:14px;box-shadow:0 3px 15px #0001}
+input,select{width:100%;padding:13px;margin:9px 0 17px;border:1px solid #bbc8d8;border-radius:8px;font-size:16px}
+button{background:#1765d1;color:white;border:0;padding:13px 20px;border-radius:8px;font-size:16px;cursor:pointer;width:100%;margin-top:10px}
+button:hover{background:#104b9e}
+.question{padding:15px 0;border-bottom:1px solid #ddd}
+.question label{display:block;padding:8px;background:#f1f5fa;margin:7px 0;border-radius:7px}
+#test,#result{display:none}
+#timer{background:#fff0d5;color:#9b5700;padding:12px;border-radius:8px;text-align:center;font-weight:bold}
+footer{text-align:center;color:#68768a;padding:20px}
+</style>
+</head>
+<body>
+<header>
+<h1>AMAN MOCK TEST</h1>
+<p>Online Examination Portal</p>
+</header>
+
+<div class="container">
+<section class="card" id="home">
+<h2>Welcome, Student!</h2>
+<p>Start your free online mock test.</p>
+<label>Student Name</label>
+<input id="student" placeholder="Enter your name">
+<label>Select Your Class</label>
+<select id="class">
+<option value="">Choose Class</option>
+<option>Class 9</option>
+<option>Class 10</option>
+<option>Class 11</option>
+<option>Class 12</option>
+</select>
+<button onclick="startTest()">START MOCK TEST</button>
+</section>
+
+<section class="card" id="test">
+<h2>Mock Test</h2>
+<p id="studentInfo"></p>
+<div id="timer">Time Left: 30:00</div>
+<form id="quiz">
+<div id="questions"></div>
+<button type="button" onclick="submitTest()">SUBMIT TEST</button>
+</form>
+</section>
+
+<section class="card" id="result">
+<h2>Test Result</h2>
+<h3 id="resultName"></h3>
+<h1 id="score"></h1>
+<p id="percentage"></p>
+<p id="message"></p>
+<button onclick="location.reload()">TAKE ANOTHER TEST</button>
+</section>
+</div>
+
+<footer>© 2026 Aman Mock Test | Learn • Practice • Improve</footer>
+
+<script>
+const data=[
+{q:"What is the capital of India?",a:["Mumbai","New Delhi","Kolkata","Chennai"],c:1},
+{q:"What is 12 × 8?",a:["84","92","96","108"],c:2},
+{q:"Which planet is known as the Red Planet?",a:["Earth","Mars","Jupiter","Venus"],c:1},
+{q:"What is the chemical formula of water?",a:["CO2","O2","H2O","NaCl"],c:2},
+{q:"Which is the largest ocean?",a:["Indian Ocean","Atlantic Ocean","Arctic Ocean","Pacific Ocean"],c:3}
+];
+let seconds=1800,clock;
+function startTest(){
+let name=document.getElementById("student").value.trim();
+let cls=document.getElementById("class").value;
+if(!name||!cls){alert("Please enter your name and select your class.");return;}
+document.getElementById("home").style.display="none";
+document.getElementById("test").style.display="block";
+document.getElementById("studentInfo").textContent=name+" | "+cls;
+document.getElementById("questions").innerHTML=data.map((q,i)=>`
+<div class="question">
+<strong>${i+1}. ${q.q}</strong>
+${q.a.map((option,j)=>`
+<label><input style="width:auto;margin:0 8px 0 0" type="radio" name="q${i}" value="${j}">${option}</label>
+`).join("")}
+</div>`).join("");
+clock=setInterval(()=>{
+seconds--;
+let m=Math.floor(seconds/60),s=seconds%60;
+document.getElementById("timer").textContent=
+"Time Left: "+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+if(seconds<=0)submitTest();
+},1000);
+}
+function submitTest(){
+if(document.getElementById("test").style.display==="none")return;
+clearInterval(clock);
+let score=0;
+data.forEach((q,i)=>{
+let selected=document.querySelector('input[name="q'+i+'"]:checked');
+if(selected&&Number(selected.value)===q.c)score++;
+});
+let percent=Math.round(score/data.length*100);
+document.getElementById("test").style.display="none";
+document.getElementById("result").style.display="block";
+document.getElementById("resultName").textContent=
+"Student: "+document.getElementById("student").value;
+document.getElementById("score").textContent=score+" / "+data.length;
+document.getElementById("percentage").textContent="Percentage: "+percent+"%";
+document.getElementById("message").textContent=
+percent>=80?"Excellent work!":percent>=40?"Good effort! Keep practising.":"Keep learning and try again!";
+}
+</script>
+</body>
+</html>
