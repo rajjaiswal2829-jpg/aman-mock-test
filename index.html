@@ -102,14 +102,6 @@ footer{text-align:center;padding:20px;color:#667}
 </div>
 
 <h3>Answer Review</h3>
-<div id="answerReview"></div>
-
-<p id="saveMessage"></p>
-<button id="backBtn">BACK TO DASHBOARD</button>
-</section>
-<h2>Your Result</h2>
-<h3 id="resultName"></h3>
-<h1 id="marks"></h1>
 <p id="percentage"></p>
 <p id="saveMessage"></p>
 <button id="backBtn">BACK TO DASHBOARD</button>
@@ -283,39 +275,7 @@ wrong,
 unattempted,
 percentage:percent,
 answers:review,
-createdAt:serverTimestamp()
-});
 
-$("saveMessage").textContent="Result saved successfully!";
-}catch(e){
-$("saveMessage").textContent="Result could not be saved: "+e.message;
-}
-
-$("submitBtn").disabled=false;
-}
-if($("test").classList.contains("hidden"))return;
-clearInterval(clock);
-$("submitBtn").disabled=true;
-let score=0;
-questions.forEach((q,i)=>{
-const selected=document.querySelector(`input[name="q${i}"]:checked`);
-if(selected&&Number(selected.value)===q.c)score++;
-});
-const percent=Math.round(score/questions.length*100);
-$("resultName").textContent=studentData.name;
-$("marks").textContent=score+" / "+questions.length;
-$("percentage").textContent="Percentage: "+percent+"%";
-show("result");
-try{
-await addDoc(collection(db,"results"),{
-studentId:currentUser.uid,
-studentName:studentData.name,
-board:studentData.board,
-className:studentData.className,
-score,total:questions.length,percentage:percent,
-createdAt:serverTimestamp()
-});
-$("saveMessage").textContent="Result saved successfully!";
 }catch(e){
 $("saveMessage").textContent="Result could not be saved: "+e.message;
 }
