@@ -140,26 +140,100 @@ const subjects={
 };
 
 // Temporary sample bank. Replace with the complete subject-wise bank.
-const bank={
-"Class 9":{
-"Maths":[
-{q:"What is the value of 2 + 3?",a:["4","5","6","7"],c:1},
-{q:"What is the square of 5?",a:["10","15","20","25"],c:3}
+
+const bank = {
+"Class 9": {
+"Maths": [
+{q:"Which of the following is an irrational number?",a:["2","3","√2","4"],c:2},
+{q:"The degree of a polynomial 5x³ + 2x + 1 is:",a:["1","2","3","5"],c:2},
+{q:"The coordinates of origin are:",a:["(1,0)","(0,1)","(0,0)","(1,1)"],c:2},
+{q:"A linear equation in two variables has:",a:["One solution","Two solutions","Infinitely many solutions","No solution"],c:2},
+{q:"The sum of angles of a triangle is:",a:["90°","180°","270°","360°"],c:1},
+{q:"A quadrilateral has how many sides?",a:["3","4","5","6"],c:1},
+{q:"The square of 12 is:",a:["124","144","122","164"],c:1},
+{q:"The cube of 3 is:",a:["9","18","27","36"],c:2},
+{q:"The value of π is approximately:",a:["2.14","3.14","4.14","1.14"],c:1},
+{q:"The area of a rectangle is:",a:["l+b","2(l+b)","l×b","l/b"],c:2},
+{q:"A triangle with all equal sides is:",a:["Scalene","Isosceles","Equilateral","Right"],c:2},
+{q:"The value of 2⁴ is:",a:["8","12","16","32"],c:2},
+{q:"The perimeter of a square of side 5 cm is:",a:["10 cm","15 cm","20 cm","25 cm"],c:2},
+{q:"Which is a prime number?",a:["9","15","17","21"],c:2},
+{q:"The additive identity is:",a:["1","0","-1","10"],c:1},
+{q:"The multiplicative identity is:",a:["0","1","-1","2"],c:1},
+{q:"The value of √81 is:",a:["7","8","9","10"],c:2},
+{q:"An angle of 90° is called:",a:["Acute","Obtuse","Right","Straight"],c:2},
+{q:"The volume of a cube of side a is:",a:["a²","4a","6a²","a³"],c:3},
+{q:"The probability of an impossible event is:",a:["0","1","1/2","2"],c:0}
 ],
-"Science":[
-{q:"Which gas do plants absorb?",a:["Oxygen","Carbon dioxide","Nitrogen","Hydrogen"],c:1},
-{q:"What is the SI unit of force?",a:["Joule","Newton","Watt","Pascal"],c:1}
+"Science": [
+{q:"The basic unit of life is:",a:["Tissue","Cell","Organ","Atom"],c:1},
+{q:"Who discovered the cell?",a:["Newton","Robert Hooke","Einstein","Darwin"],c:1},
+{q:"The powerhouse of the cell is:",a:["Nucleus","Ribosome","Mitochondria","Vacuole"],c:2},
+{q:"Which tissue transports water in plants?",a:["Phloem","Xylem","Epidermis","Muscle"],c:1},
+{q:"The SI unit of force is:",a:["Joule","Newton","Watt","Pascal"],c:1},
+{q:"Speed is equal to:",a:["Distance × Time","Distance / Time","Time / Distance","Mass × Acceleration"],c:1},
+{q:"The SI unit of work is:",a:["Newton","Joule","Watt","Metre"],c:1},
+{q:"Which gas is essential for respiration?",a:["Nitrogen","Oxygen","Hydrogen","Carbon dioxide"],c:1},
+{q:"The chemical formula of water is:",a:["CO₂","H₂O","O₂","NaCl"],c:1},
+{q:"The smallest particle of an element is:",a:["Cell","Atom","Tissue","Molecule"],c:1},
+{q:"Which of these is a pure substance?",a:["Air","Milk","Gold","Soil"],c:2},
+{q:"The boiling point of water at normal pressure is:",a:["0°C","50°C","100°C","150°C"],c:2},
+{q:"Which planet is known as the Red Planet?",a:["Venus","Mars","Jupiter","Saturn"],c:1},
+{q:"The natural satellite of Earth is:",a:["Sun","Moon","Mars","Venus"],c:1},
+{q:"Which organ pumps blood?",a:["Lungs","Brain","Heart","Kidney"],c:2},
+{q:"The process by which plants make food is:",a:["Respiration","Photosynthesis","Digestion","Transpiration"],c:1},
+{q:"Which vitamin is produced in skin in sunlight?",a:["Vitamin A","Vitamin B","Vitamin C","Vitamin D"],c:3},
+{q:"The SI unit of temperature is:",a:["Celsius","Kelvin","Fahrenheit","Joule"],c:1},
+{q:"Sound cannot travel through:",a:["Air","Water","Steel","Vacuum"],c:3},
+{q:"Which force pulls objects towards Earth?",a:["Friction","Magnetic","Gravitational","Muscular"],c:2}
 ],
-"English":[
-{q:"Choose the plural of Child.",a:["Childs","Children","Childes","Childrens"],c:1},
-{q:"Choose the opposite of Hot.",a:["Warm","Cold","Heat","Fire"],c:1}
+"English": [
+{q:"Choose the plural of 'Child'.",a:["Childs","Children","Childes","Childrens"],c:1},
+{q:"Choose the opposite of 'Hot'.",a:["Warm","Cold","Heat","Fire"],c:1},
+{q:"Choose the synonym of 'Happy'.",a:["Sad","Glad","Angry","Weak"],c:1},
+{q:"Identify the noun: 'Ravi plays cricket.'",a:["Plays","Ravi","Cricket only","The"],c:1},
+{q:"Choose the correct article: ___ apple.",a:["A","An","The only","No article"],c:1},
+{q:"Past tense of 'Go' is:",a:["Goed","Gone","Went","Going"],c:2},
+{q:"Choose the correct spelling:",a:["Beautifull","Beautiful","Beutiful","Beautifal"],c:1},
+{q:"Which is a pronoun?",a:["Book","He","Run","Good"],c:1},
+{q:"The opposite of 'Ancient' is:",a:["Old","Modern","Past","Early"],c:1},
+{q:"Choose the correct verb: She ___ to school.",a:["go","goes","going","gone"],c:1},
+{q:"Which is an adjective?",a:["Beautiful","Quickly","Run","He"],c:0},
+{q:"The plural of 'Mouse' is:",a:["Mouses","Mice","Mouse","Mices"],c:1},
+{q:"Choose the synonym of 'Begin'.",a:["End","Start","Stop","Close"],c:1},
+{q:"Identify the adverb: 'He runs quickly.'",a:["He","Runs","Quickly","None"],c:2},
+{q:"The opposite of 'Brave' is:",a:["Strong","Cowardly","Bold","Fearless"],c:1},
+{q:"Choose the correct preposition: The book is ___ the table.",a:["On","At","By","From"],c:0},
+{q:"Which punctuation mark ends a question?",a:["Full stop","Comma","Question mark","Colon"],c:2},
+{q:"Present continuous: I ___ reading.",a:["am","is","are","be"],c:0},
+{q:"The feminine of 'King' is:",a:["Princess","Queen","Lady","Duchess"],c:1},
+{q:"Choose the correct sentence:",a:["He are a boy.","He is a boy.","He am a boy.","He be a boy."],c:1}
 ],
-"Hindi":[
-{q:"'सूर्य' का एक पर्यायवाची शब्द है?",a:["रवि","जल","पवन","धरती"],c:0},
-{q:"'दिन' का विलोम शब्द क्या है?",a:["सुबह","रात","समय","प्रकाश"],c:1}
+"Hindi": [
+{q:"'सूर्य' का पर्यायवाची शब्द है:",a:["रवि","जल","पवन","धरती"],c:0},
+{q:"'दिन' का विलोम शब्द है:",a:["सुबह","रात","समय","प्रकाश"],c:1},
+{q:"'कमल' का पर्यायवाची है:",a:["पंकज","पर्वत","आकाश","नदी"],c:0},
+{q:"'सत्य' का विलोम है:",a:["सही","असत्य","न्याय","धर्म"],c:1},
+{q:"भाषा की सबसे छोटी ध्वनि इकाई है:",a:["शब्द","वर्ण","वाक्य","पद"],c:1},
+{q:"'विद्यालय' का संधि-विच्छेद है:",a:["विद्या + आलय","विद + यालय","वि + द्यालय","विद्य + आलय"],c:0},
+{q:"'राजपुत्र' में कौन सा समास है?",a:["द्वंद्व","तत्पुरुष","बहुव्रीहि","अव्ययीभाव"],c:1},
+{q:"'आँखों का तारा' मुहावरे का अर्थ है:",a:["बहुत प्रिय","बहुत दूर","बहुत तेज","बहुत दुखी"],c:0},
+{q:"'जो पढ़ता है' के लिए एक शब्द है:",a:["लेखक","पाठक","गायक","नायक"],c:1},
+{q:"हिंदी दिवस कब मनाया जाता है?",a:["15 अगस्त","14 सितंबर","26 जनवरी","2 अक्टूबर"],c:1},
+{q:"'जल' का पर्यायवाची है:",a:["नीर","अग्नि","वायु","धरा"],c:0},
+{q:"'लाभ' का विलोम है:",a:["धन","हानि","वृद्धि","सुख"],c:1},
+{q:"संज्ञा किसका नाम बताती है?",a:["केवल काम","नाम","गुण","रीति"],c:1},
+{q:"'सुंदर' शब्द है:",a:["संज्ञा","सर्वनाम","विशेषण","क्रिया"],c:2},
+{q:"'राम खेलता है' वाक्य में क्रिया है:",a:["राम","खेलता है","है राम","कोई नहीं"],c:1},
+{q:"'नदी' का बहुवचन है:",a:["नदियाँ","नदीयाँ","नदिय","नदीयों"],c:0},
+{q:"'अंधकार' का विलोम है:",a:["रात","प्रकाश","छाया","काला"],c:1},
+{q:"'पुस्तक' का लिंग है:",a:["पुल्लिंग","स्त्रीलिंग","उभयलिंग","कोई नहीं"],c:1},
+{q:"'नाक कटना' मुहावरे का अर्थ है:",a:["अपमान होना","बीमार होना","खुश होना","भाग जाना"],c:0},
+{q:"हिंदी भाषा की लिपि है:",a:["रोमन","देवनागरी","गुरुमुखी","उर्दू"],c:1}
 ]
 }
 };
+  
 
 function show(id){
 ["auth","dashboard","test","result"].forEach(x=>
