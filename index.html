@@ -1,10 +1,10 @@
-
+ 
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Aman Mock Test</title>
+<title>AMAN MOCK TEST</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#edf2fa;font-family:Arial;color:#17233b}
@@ -12,37 +12,30 @@ header{background:#142d50;color:white;text-align:center;padding:24px}
 header h1{margin:0}
 .card{background:white;max-width:550px;margin:20px auto;padding:20px;border-radius:14px;box-shadow:0 3px 14px #0001}
 input,select{width:100%;padding:13px;margin:8px 0 15px;border:1px solid #bbc8d8;border-radius:8px;font-size:16px}
-button{background:#1765d1;color:white;border:0;padding:13px;border-radius:8px;width:100%;margin:7px 0;font-size:16px}
+button{background:#1765d1;color:white;border:0;padding:13px;border-radius:8px;width:100%;margin:7px 0;font-size:16px;cursor:pointer}
+button:disabled{opacity:.6}
 .secondary{background:#52647d}
 .hidden{display:none}
 .question{text-align:left;padding:14px 0;border-bottom:1px solid #ddd}
 .option{display:block;background:#f1f5fa;padding:10px;margin:7px 0;border-radius:7px}
 .option input{width:auto;margin:0 8px 0 0}
 #timer{font-weight:bold;text-align:center;background:#fff0d5;padding:12px}
-  .result-box{
-background:#f1f5fa;
-padding:12px;
-margin:8px 0;
-border-radius:8px;
-text-align:center;
-}
+.result-box{background:#f1f5fa;padding:12px;margin:8px 0;border-radius:8px;text-align:center}
 .correct{color:green;font-weight:bold}
 .wrong{color:red;font-weight:bold}
-.review-item{
-padding:12px;
-border-bottom:1px solid #ddd;
-}
+.review-item{padding:12px;border-bottom:1px solid #ddd}
 footer{text-align:center;padding:20px;color:#667}
 </style>
 </head>
 <body>
+
 <header>
 <h1>AMAN MOCK TEST</h1>
 <p>Learn • Practice • Test • Improve</p>
 </header>
 
 <section class="card" id="auth">
-<h2 id="authTitle">Student Registration</h2>
+<h2>Student Registration</h2>
 <div id="registerFields">
 <label>Full Name</label>
 <input id="name" placeholder="Enter your name">
@@ -85,24 +78,22 @@ footer{text-align:center;padding:20px;color:#667}
 <div id="questions"></div>
 <button id="submitBtn">SUBMIT TEST</button>
 </section>
- <section class="card hidden" id="result">
+
+<section class="card hidden" id="result">
 <h2>🏆 Your Result</h2>
 <h3 id="resultName"></h3>
-
 <div class="result-box">
 <h1 id="marks"></h1>
 <p>Total Score</p>
 </div>
-
 <div class="result-box">
 <p id="correctCount"></p>
 <p id="wrongCount"></p>
 <p id="unattemptedCount"></p>
 <p id="percentage"></p>
 </div>
-
 <h3>Answer Review</h3>
-<p id="percentage"></p>
+<div id="answerReview"></div>
 <p id="saveMessage"></p>
 <button id="backBtn">BACK TO DASHBOARD</button>
 </section>
@@ -112,12 +103,15 @@ footer{text-align:center;padding:20px;color:#667}
 <script type="module">
 import {initializeApp}
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
 import {
 getAuth,createUserWithEmailAndPassword,
 signInWithEmailAndPassword,onAuthStateChanged,signOut
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
 import {
-getFirestore,doc,setDoc,addDoc,collection,serverTimestamp
+getFirestore,doc,setDoc,getDoc,addDoc,
+collection,serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -133,9 +127,13 @@ measurementId: "G-3NM5RKDM0P"
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const db=getFirestore(app);
-
 const $=id=>document.getElementById(id);
-let currentUser=null,studentData=null,seconds=1800,clock=null;
+
+let currentUser=null;
+let studentData=null;
+let seconds=1800;
+let clock=null;
+let submitting=false;
 
 const questions=[
 {q:"What is the capital of India?",a:["Mumbai","New Delhi","Kolkata","Chennai"],c:1},
@@ -146,80 +144,134 @@ const questions=[
 ];
 
 function show(id){
-["auth","dashboard","test","result"].forEach(x=>$(x).classList.add("hidden"));
+["auth","dashboard","test","result"].forEach(x=>{
+$(x).classList.add("hidden");
+});
 $(id).classList.remove("hidden");
 }
-function message(t){$("authMessage").textContent=t;}
 
+function message(t){
+$("authMessage").textContent=t;
+}
+
+// REGISTRATION
 $("registerBtn").onclick=async()=>{
 const name=$("name").value.trim();
 const board=$("board").value;
 const cls=$("className").value;
 const email=$("email").value.trim();
 const password=$("password").value;
-if(!name||!cls||!email||!password){message("Please fill all fields.");return;}
-if(password.length<6){message("Password must have at least 6 characters.");return;}
+
+if(!name||!cls||!email||!password){
+message("Please fill all fields.");
+return;
+}
+if(password.length<6){
+message("Password must have at least 6 characters.");
+return;
+}
+
+$("registerBtn").disabled=true;
 try{
 const cred=await createUserWithEmailAndPassword(auth,email,password);
 await setDoc(doc(db,"students",cred.user.uid),{
 name,board,className:cls,email,createdAt:serverTimestamp()
 });
 message("Account created successfully!");
-}catch(e){message(e.message);}
+}catch(e){
+message(e.message);
+}
+$("registerBtn").disabled=false;
 };
 
+// LOGIN
 $("loginBtn").onclick=async()=>{
 try{
-await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);
-}catch(e){message(e.message);}
+await signInWithEmailAndPassword(
+auth,$("email").value.trim(),$("password").value
+);
+}catch(e){
+message(e.message);
+}
 };
 
+// AUTH CHECK
 onAuthStateChanged(auth,async user=>{
 if(user){
 currentUser=user;
 try{
-const {getDoc}=await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js");
 const snap=await getDoc(doc(db,"students",user.uid));
-studentData=snap.exists()?snap.data():{name:user.email,board:"",className:""};
-$("welcome").textContent="Welcome, "+studentData.name+" | "+studentData.board+" | "+studentData.className;
+studentData=snap.exists()?snap.data():{
+name:user.email,board:"",className:""
+};
+$("welcome").textContent=
+"Welcome, "+studentData.name+" | "+
+studentData.board+" | "+studentData.className;
 show("dashboard");
-}catch(e){message(e.message);show("auth");}
+}catch(e){
+message(e.message);
+show("auth");
+}
 }else{
-currentUser=null;studentData=null;show("auth");
+currentUser=null;
+studentData=null;
+show("auth");
 }
 });
 
+// LOGOUT
 $("logoutBtn").onclick=()=>signOut(auth);
 
+// START TEST
 $("startBtn").onclick=()=>{
 seconds=1800;
-$("testStudent").textContent=studentData.name+" | "+studentData.className;
+submitting=false;
+$("timer").textContent="30:00";
+$("testStudent").textContent=
+studentData.name+" | "+studentData.className;
+
 $("questions").innerHTML=questions.map((q,i)=>`
-<div class="question"><b>${i+1}. ${q.q}</b>
-${q.a.map((a,j)=>`<label class="option"><input type="radio" name="q${i}" value="${j}">${a}</label>`).join("")}
-</div>`).join("");
+<div class="question">
+<b>${i+1}. ${q.q}</b>
+${q.a.map((a,j)=>`
+<label class="option">
+<input type="radio" name="q${i}" value="${j}">
+${a}
+</label>
+`).join("")}
+</div>
+`).join("");
+
+$("submitBtn").disabled=false;
 show("test");
 clearInterval(clock);
+
 clock=setInterval(()=>{
 seconds--;
-$("timer").textContent="Time Left: "+Math.floor(seconds/60)+":"+String(seconds%60).padStart(2,"0");
+$("timer").textContent="Time Left: "+
+Math.floor(seconds/60)+":"+
+String(seconds%60).padStart(2,"0");
 if(seconds<=0)finishTest();
 },1000);
 };
 
+// FINISH TEST
 async function finishTest(){
-if($("test").classList.contains("hidden"))return;
-
+if($("test").classList.contains("hidden")||submitting)return;
+submitting=true;
 clearInterval(clock);
 $("submitBtn").disabled=true;
 
-let score=0,wrong=0,unattempted=0;
+let score=0;
+let wrong=0;
+let unattempted=0;
 let review=[];
 
 questions.forEach((q,i)=>{
-const selected=document.querySelector(`input[name="q${i}"]:checked`);
+const selected=document.querySelector(
+`input[name="q${i}"]:checked`
+);
 const answer=selected?Number(selected.value):null;
-
 let status="Unattempted";
 
 if(answer===null){
@@ -269,22 +321,26 @@ studentId:currentUser.uid,
 studentName:studentData.name,
 board:studentData.board,
 className:studentData.className,
-score,
+score:score,
 total:questions.length,
-wrong,
-unattempted,
+wrong:wrong,
+unattempted:unattempted,
 percentage:percent,
 answers:review,
-
+createdAt:serverTimestamp()
+});
+$("saveMessage").textContent="Result saved successfully!";
 }catch(e){
 $("saveMessage").textContent="Result could not be saved: "+e.message;
 }
+
 $("submitBtn").disabled=false;
+submitting=false;
 }
+
 $("submitBtn").onclick=finishTest;
 $("backBtn").onclick=()=>show("dashboard");
+
 </script>
 </body>
 </html>
-
-
