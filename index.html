@@ -3,120 +3,218 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aman Mock Test</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:#eef3fa;color:#17233b}
-header{background:#142d50;color:white;text-align:center;padding:25px 12px}
-header h1{margin:0;font-size:27px}
-header p{color:#c9dcf5}
-.container{max-width:650px;margin:22px auto;padding:15px}
-.card{background:white;padding:22px;border-radius:14px;box-shadow:0 3px 15px #0001}
-input,select{width:100%;padding:13px;margin:9px 0 17px;border:1px solid #bbc8d8;border-radius:8px;font-size:16px}
-button{background:#1765d1;color:white;border:0;padding:13px 20px;border-radius:8px;font-size:16px;cursor:pointer;width:100%;margin-top:10px}
-button:hover{background:#104b9e}
-.question{padding:15px 0;border-bottom:1px solid #ddd}
-.question label{display:block;padding:8px;background:#f1f5fa;margin:7px 0;border-radius:7px}
-#test,#result{display:none}
-#timer{background:#fff0d5;color:#9b5700;padding:12px;border-radius:8px;text-align:center;font-weight:bold}
-footer{text-align:center;color:#68768a;padding:20px}
+body{margin:0;background:#edf2fa;font-family:Arial;color:#17233b}
+header{background:#142d50;color:white;text-align:center;padding:24px}
+header h1{margin:0}
+.card{background:white;max-width:550px;margin:20px auto;padding:20px;border-radius:14px;box-shadow:0 3px 14px #0001}
+input,select{width:100%;padding:13px;margin:8px 0 15px;border:1px solid #bbc8d8;border-radius:8px;font-size:16px}
+button{background:#1765d1;color:white;border:0;padding:13px;border-radius:8px;width:100%;margin:7px 0;font-size:16px}
+.secondary{background:#52647d}
+.hidden{display:none}
+.question{text-align:left;padding:14px 0;border-bottom:1px solid #ddd}
+.option{display:block;background:#f1f5fa;padding:10px;margin:7px 0;border-radius:7px}
+.option input{width:auto;margin:0 8px 0 0}
+#timer{font-weight:bold;text-align:center;background:#fff0d5;padding:12px}
+footer{text-align:center;padding:20px;color:#667}
 </style>
 </head>
 <body>
 <header>
 <h1>AMAN MOCK TEST</h1>
-<p>Online Examination Portal</p>
+<p>Learn • Practice • Test • Improve</p>
 </header>
 
-<div class="container">
-<section class="card" id="home">
-<h2>Welcome, Student!</h2>
-<p>Start your free online mock test.</p>
-<label>Student Name</label>
-<input id="student" placeholder="Enter your name">
-<label>Select Your Class</label>
-<select id="class">
+<section class="card" id="auth">
+<h2 id="authTitle">Student Registration</h2>
+<div id="registerFields">
+<label>Full Name</label>
+<input id="name" placeholder="Enter your name">
+<label>Select Board</label>
+<select id="board">
+<option>UP Board</option>
+<option>CBSE</option>
+<option>ICSE</option>
+<option>Other Board</option>
+</select>
+<label>Select Class</label>
+<select id="className">
 <option value="">Choose Class</option>
 <option>Class 9</option>
 <option>Class 10</option>
 <option>Class 11</option>
 <option>Class 12</option>
 </select>
-<button onclick="startTest()">START MOCK TEST</button>
-</section>
-
-<section class="card" id="test">
-<h2>Mock Test</h2>
-<p id="studentInfo"></p>
-<div id="timer">Time Left: 30:00</div>
-<form id="quiz">
-<div id="questions"></div>
-<button type="button" onclick="submitTest()">SUBMIT TEST</button>
-</form>
-</section>
-
-<section class="card" id="result">
-<h2>Test Result</h2>
-<h3 id="resultName"></h3>
-<h1 id="score"></h1>
-<p id="percentage"></p>
-<p id="message"></p>
-<button onclick="location.reload()">TAKE ANOTHER TEST</button>
-</section>
 </div>
+<label>Email</label>
+<input id="email" type="email" placeholder="Enter email">
+<label>Password</label>
+<input id="password" type="password" placeholder="At least 6 characters">
+<button id="registerBtn">CREATE ACCOUNT</button>
+<button id="loginBtn" class="secondary">LOGIN</button>
+<p id="authMessage"></p>
+</section>
 
-<footer>© 2026 Aman Mock Test | Learn • Practice • Improve</footer>
+<section class="card hidden" id="dashboard">
+<h2>Student Dashboard</h2>
+<p id="welcome"></p>
+<button id="startBtn">START MOCK TEST</button>
+<button id="logoutBtn" class="secondary">LOGOUT</button>
+</section>
 
-<script>
-const data=[
+<section class="card hidden" id="test">
+<h2>Online Mock Test</h2>
+<p id="testStudent"></p>
+<div id="timer">30:00</div>
+<div id="questions"></div>
+<button id="submitBtn">SUBMIT TEST</button>
+</section>
+
+<section class="card hidden" id="result">
+<h2>Your Result</h2>
+<h3 id="resultName"></h3>
+<h1 id="marks"></h1>
+<p id="percentage"></p>
+<p id="saveMessage"></p>
+<button id="backBtn">BACK TO DASHBOARD</button>
+</section>
+
+<footer>© 2026 Aman Mock Test</footer>
+
+<script type="module">
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {
+getAuth,createUserWithEmailAndPassword,
+signInWithEmailAndPassword,onAuthStateChanged,signOut
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {
+getFirestore,doc,setDoc,addDoc,collection,serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+apiKey: "AIzaSyD8mXts-F3McVfP2ooL91iCFJKO0LDUeSc",
+authDomain: "aman-mock-test.firebaseapp.com",
+projectId: "aman-mock-test",
+storageBucket: "aman-mock-test.firebasestorage.app",
+messagingSenderId: "131922726836",
+appId: "1:131922726836:web:b52a1a800407b7042a6ce1",
+measurementId: "G-3NM5RKDM0P"
+};
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+
+const $=id=>document.getElementById(id);
+let currentUser=null,studentData=null,seconds=1800,clock=null;
+
+const questions=[
 {q:"What is the capital of India?",a:["Mumbai","New Delhi","Kolkata","Chennai"],c:1},
 {q:"What is 12 × 8?",a:["84","92","96","108"],c:2},
-{q:"Which planet is known as the Red Planet?",a:["Earth","Mars","Jupiter","Venus"],c:1},
+{q:"Which planet is called the Red Planet?",a:["Earth","Mars","Jupiter","Venus"],c:1},
 {q:"What is the chemical formula of water?",a:["CO2","O2","H2O","NaCl"],c:2},
-{q:"Which is the largest ocean?",a:["Indian Ocean","Atlantic Ocean","Arctic Ocean","Pacific Ocean"],c:3}
+{q:"Which is the largest ocean?",a:["Indian","Atlantic","Arctic","Pacific"],c:3}
 ];
-let seconds=1800,clock;
-function startTest(){
-let name=document.getElementById("student").value.trim();
-let cls=document.getElementById("class").value;
-if(!name||!cls){alert("Please enter your name and select your class.");return;}
-document.getElementById("home").style.display="none";
-document.getElementById("test").style.display="block";
-document.getElementById("studentInfo").textContent=name+" | "+cls;
-document.getElementById("questions").innerHTML=data.map((q,i)=>`
-<div class="question">
-<strong>${i+1}. ${q.q}</strong>
-${q.a.map((option,j)=>`
-<label><input style="width:auto;margin:0 8px 0 0" type="radio" name="q${i}" value="${j}">${option}</label>
-`).join("")}
+
+function show(id){
+["auth","dashboard","test","result"].forEach(x=>$(x).classList.add("hidden"));
+$(id).classList.remove("hidden");
+}
+function message(t){$("authMessage").textContent=t;}
+
+$("registerBtn").onclick=async()=>{
+const name=$("name").value.trim();
+const board=$("board").value;
+const cls=$("className").value;
+const email=$("email").value.trim();
+const password=$("password").value;
+if(!name||!cls||!email||!password){message("Please fill all fields.");return;}
+if(password.length<6){message("Password must have at least 6 characters.");return;}
+try{
+const cred=await createUserWithEmailAndPassword(auth,email,password);
+await setDoc(doc(db,"students",cred.user.uid),{
+name,board,className:cls,email,createdAt:serverTimestamp()
+});
+message("Account created successfully!");
+}catch(e){message(e.message);}
+};
+
+$("loginBtn").onclick=async()=>{
+try{
+await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);
+}catch(e){message(e.message);}
+};
+
+onAuthStateChanged(auth,async user=>{
+if(user){
+currentUser=user;
+try{
+const {getDoc}=await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js");
+const snap=await getDoc(doc(db,"students",user.uid));
+studentData=snap.exists()?snap.data():{name:user.email,board:"",className:""};
+$("welcome").textContent="Welcome, "+studentData.name+" | "+studentData.board+" | "+studentData.className;
+show("dashboard");
+}catch(e){message(e.message);show("auth");}
+}else{
+currentUser=null;studentData=null;show("auth");
+}
+});
+
+$("logoutBtn").onclick=()=>signOut(auth);
+
+$("startBtn").onclick=()=>{
+seconds=1800;
+$("testStudent").textContent=studentData.name+" | "+studentData.className;
+$("questions").innerHTML=questions.map((q,i)=>`
+<div class="question"><b>${i+1}. ${q.q}</b>
+${q.a.map((a,j)=>`<label class="option"><input type="radio" name="q${i}" value="${j}">${a}</label>`).join("")}
 </div>`).join("");
+show("test");
+clearInterval(clock);
 clock=setInterval(()=>{
 seconds--;
-let m=Math.floor(seconds/60),s=seconds%60;
-document.getElementById("timer").textContent=
-"Time Left: "+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
-if(seconds<=0)submitTest();
+$("timer").textContent="Time Left: "+Math.floor(seconds/60)+":"+String(seconds%60).padStart(2,"0");
+if(seconds<=0)finishTest();
 },1000);
-}
-function submitTest(){
-if(document.getElementById("test").style.display==="none")return;
+};
+
+async function finishTest(){
+if($("test").classList.contains("hidden"))return;
 clearInterval(clock);
+$("submitBtn").disabled=true;
 let score=0;
-data.forEach((q,i)=>{
-let selected=document.querySelector('input[name="q'+i+'"]:checked');
+questions.forEach((q,i)=>{
+const selected=document.querySelector(`input[name="q${i}"]:checked`);
 if(selected&&Number(selected.value)===q.c)score++;
 });
-let percent=Math.round(score/data.length*100);
-document.getElementById("test").style.display="none";
-document.getElementById("result").style.display="block";
-document.getElementById("resultName").textContent=
-"Student: "+document.getElementById("student").value;
-document.getElementById("score").textContent=score+" / "+data.length;
-document.getElementById("percentage").textContent="Percentage: "+percent+"%";
-document.getElementById("message").textContent=
-percent>=80?"Excellent work!":percent>=40?"Good effort! Keep practising.":"Keep learning and try again!";
+const percent=Math.round(score/questions.length*100);
+$("resultName").textContent=studentData.name;
+$("marks").textContent=score+" / "+questions.length;
+$("percentage").textContent="Percentage: "+percent+"%";
+show("result");
+try{
+await addDoc(collection(db,"results"),{
+studentId:currentUser.uid,
+studentName:studentData.name,
+board:studentData.board,
+className:studentData.className,
+score,total:questions.length,percentage:percent,
+createdAt:serverTimestamp()
+});
+$("saveMessage").textContent="Result saved successfully!";
+}catch(e){
+$("saveMessage").textContent="Result could not be saved: "+e.message;
 }
+$("submitBtn").disabled=false;
+}
+$("submitBtn").onclick=finishTest;
+$("backBtn").onclick=()=>show("dashboard");
 </script>
 </body>
 </html>
+
+
