@@ -19,6 +19,19 @@ button{background:#1765d1;color:white;border:0;padding:13px;border-radius:8px;wi
 .option{display:block;background:#f1f5fa;padding:10px;margin:7px 0;border-radius:7px}
 .option input{width:auto;margin:0 8px 0 0}
 #timer{font-weight:bold;text-align:center;background:#fff0d5;padding:12px}
+  .result-box{
+background:#f1f5fa;
+padding:12px;
+margin:8px 0;
+border-radius:8px;
+text-align:center;
+}
+.correct{color:green;font-weight:bold}
+.wrong{color:red;font-weight:bold}
+.review-item{
+padding:12px;
+border-bottom:1px solid #ddd;
+}
 footer{text-align:center;padding:20px;color:#667}
 </style>
 </head>
@@ -72,8 +85,28 @@ footer{text-align:center;padding:20px;color:#667}
 <div id="questions"></div>
 <button id="submitBtn">SUBMIT TEST</button>
 </section>
+ <section class="card hidden" id="result">
+<h2>🏆 Your Result</h2>
+<h3 id="resultName"></h3>
 
-<section class="card hidden" id="result">
+<div class="result-box">
+<h1 id="marks"></h1>
+<p>Total Score</p>
+</div>
+
+<div class="result-box">
+<p id="correctCount"></p>
+<p id="wrongCount"></p>
+<p id="unattemptedCount"></p>
+<p id="percentage"></p>
+</div>
+
+<h3>Answer Review</h3>
+<div id="answerReview"></div>
+
+<p id="saveMessage"></p>
+<button id="backBtn">BACK TO DASHBOARD</button>
+</section>
 <h2>Your Result</h2>
 <h3 id="resultName"></h3>
 <h1 id="marks"></h1>
@@ -183,6 +216,83 @@ if(seconds<=0)finishTest();
 };
 
 async function finishTest(){
+if($("test").classList.contains("hidden"))return;
+
+clearInterval(clock);
+$("submitBtn").disabled=true;
+
+let score=0,wrong=0,unattempted=0;
+let review=[];
+
+questions.forEach((q,i)=>{
+const selected=document.querySelector(`input[name="q${i}"]:checked`);
+const answer=selected?Number(selected.value):null;
+
+let status="Unattempted";
+
+if(answer===null){
+unattempted++;
+}else if(answer===q.c){
+score++;
+status="Correct";
+}else{
+wrong++;
+status="Wrong";
+}
+
+review.push({
+question:q.q,
+yourAnswer:answer===null?"Not answered":q.a[answer],
+correctAnswer:q.a[q.c],
+status
+});
+});
+
+const percent=Math.round(score/questions.length*100);
+
+$("resultName").textContent=studentData.name;
+$("marks").textContent=score+" / "+questions.length;
+$("correctCount").textContent="Correct: "+score;
+$("wrongCount").textContent="Wrong: "+wrong;
+$("unattemptedCount").textContent="Unattempted: "+unattempted;
+$("percentage").textContent="Percentage: "+percent+"%";
+
+$("answerReview").innerHTML=review.map((r,i)=>`
+<div class="review-item">
+<b>${i+1}. ${r.question}</b>
+<p>Your Answer: ${r.yourAnswer}</p>
+<p>Correct Answer: ${r.correctAnswer}</p>
+<p class="${r.status==="Correct"?"correct":r.status==="Wrong"?"wrong":""}">
+${r.status}
+</p>
+</div>
+`).join("");
+
+$("saveMessage").textContent="Saving result...";
+show("result");
+
+try{
+await addDoc(collection(db,"results"),{
+studentId:currentUser.uid,
+studentName:studentData.name,
+board:studentData.board,
+className:studentData.className,
+score,
+total:questions.length,
+wrong,
+unattempted,
+percentage:percent,
+answers:review,
+createdAt:serverTimestamp()
+});
+
+$("saveMessage").textContent="Result saved successfully!";
+}catch(e){
+$("saveMessage").textContent="Result could not be saved: "+e.message;
+}
+
+$("submitBtn").disabled=false;
+}
 if($("test").classList.contains("hidden"))return;
 clearInterval(clock);
 $("submitBtn").disabled=true;
