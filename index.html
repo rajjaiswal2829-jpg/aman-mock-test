@@ -1,29 +1,27 @@
- 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AMAN MOCK TEST</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#edf2fa;font-family:Arial;color:#17233b}
-header{background:#142d50;color:white;text-align:center;padding:24px}
-header h1{margin:0}
-.card{background:white;max-width:550px;margin:20px auto;padding:20px;border-radius:14px;box-shadow:0 3px 14px #0001}
+header{background:#142d50;color:white;text-align:center;padding:22px}
+.card{background:white;max-width:600px;margin:20px auto;padding:20px;border-radius:14px;box-shadow:0 3px 14px #0001}
 input,select{width:100%;padding:13px;margin:8px 0 15px;border:1px solid #bbc8d8;border-radius:8px;font-size:16px}
-button{background:#1765d1;color:white;border:0;padding:13px;border-radius:8px;width:100%;margin:7px 0;font-size:16px;cursor:pointer}
-button:disabled{opacity:.6}
-.secondary{background:#52647d}
+button{background:#1765d1;color:white;border:0;padding:13px;border-radius:8px;width:100%;margin:7px 0;font-size:16px}
+button:disabled{opacity:.5}
 .hidden{display:none}
-.question{text-align:left;padding:14px 0;border-bottom:1px solid #ddd}
-.option{display:block;background:#f1f5fa;padding:10px;margin:7px 0;border-radius:7px}
+.option{display:block;background:#f1f5fa;padding:12px;margin:7px 0;border-radius:7px}
 .option input{width:auto;margin:0 8px 0 0}
-#timer{font-weight:bold;text-align:center;background:#fff0d5;padding:12px}
+.question{padding:14px 0;border-bottom:1px solid #ddd}
+#timer{text-align:center;background:#fff0d5;padding:12px;font-weight:bold}
 .result-box{background:#f1f5fa;padding:12px;margin:8px 0;border-radius:8px;text-align:center}
+.review-item{padding:12px;border-bottom:1px solid #ddd}
 .correct{color:green;font-weight:bold}
 .wrong{color:red;font-weight:bold}
-.review-item{padding:12px;border-bottom:1px solid #ddd}
 footer{text-align:center;padding:20px;color:#667}
 </style>
 </head>
@@ -36,15 +34,11 @@ footer{text-align:center;padding:20px;color:#667}
 
 <section class="card" id="auth">
 <h2>Student Registration</h2>
-<div id="registerFields">
 <label>Full Name</label>
 <input id="name" placeholder="Enter your name">
 <label>Select Board</label>
 <select id="board">
 <option>UP Board</option>
-<option>CBSE</option>
-<option>ICSE</option>
-<option>Other Board</option>
 </select>
 <label>Select Class</label>
 <select id="className">
@@ -54,26 +48,34 @@ footer{text-align:center;padding:20px;color:#667}
 <option>Class 11</option>
 <option>Class 12</option>
 </select>
-</div>
 <label>Email</label>
-<input id="email" type="email" placeholder="Enter email">
+<input id="email" type="email" placeholder="Email">
 <label>Password</label>
 <input id="password" type="password" placeholder="At least 6 characters">
 <button id="registerBtn">CREATE ACCOUNT</button>
-<button id="loginBtn" class="secondary">LOGIN</button>
+<button id="loginBtn">LOGIN</button>
 <p id="authMessage"></p>
 </section>
 
 <section class="card hidden" id="dashboard">
 <h2>Student Dashboard</h2>
 <p id="welcome"></p>
+<label>Select Class</label>
+<select id="classSelect">
+<option>Class 9</option>
+<option>Class 10</option>
+<option>Class 11</option>
+<option>Class 12</option>
+</select>
+<label>Select Subject</label>
+<select id="subjectSelect"></select>
 <button id="startBtn">START MOCK TEST</button>
-<button id="logoutBtn" class="secondary">LOGOUT</button>
+<button id="logoutBtn">LOGOUT</button>
 </section>
 
 <section class="card hidden" id="test">
 <h2>Online Mock Test</h2>
-<p id="testStudent"></p>
+<p id="testInfo"></p>
 <div id="timer">30:00</div>
 <div id="questions"></div>
 <button id="submitBtn">SUBMIT TEST</button>
@@ -98,30 +100,28 @@ footer{text-align:center;padding:20px;color:#667}
 <button id="backBtn">BACK TO DASHBOARD</button>
 </section>
 
-<footer>© 2026 Aman Mock Test</footer>
+<footer>© 2026 AMAN MOCK TEST</footer>
 
 <script type="module">
 import {initializeApp}
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-
 import {
 getAuth,createUserWithEmailAndPassword,
 signInWithEmailAndPassword,onAuthStateChanged,signOut
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-
 import {
 getFirestore,doc,setDoc,getDoc,addDoc,
 collection,serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
-apiKey: "AIzaSyD8mXts-F3McVfP2ooL91iCFJKO0LDUeSc",
-authDomain: "aman-mock-test.firebaseapp.com",
-projectId: "aman-mock-test",
-storageBucket: "aman-mock-test.firebasestorage.app",
-messagingSenderId: "131922726836",
-appId: "1:131922726836:web:b52a1a800407b7042a6ce1",
-measurementId: "G-3NM5RKDM0P"
+apiKey:"AIzaSyD8mXts-F3McVfP2ooL91iCFJKO0LDUeSc",
+authDomain:"aman-mock-test.firebaseapp.com",
+projectId:"aman-mock-test",
+storageBucket:"aman-mock-test.firebasestorage.app",
+messagingSenderId:"131922726836",
+appId:"1:131922726836:web:b52a1a800407b7042a6ce1",
+measurementId:"G-3NM5RKDM0P"
 };
 
 const app=initializeApp(firebaseConfig);
@@ -129,107 +129,117 @@ const auth=getAuth(app);
 const db=getFirestore(app);
 const $=id=>document.getElementById(id);
 
-let currentUser=null;
-let studentData=null;
-let seconds=1800;
-let clock=null;
-let submitting=false;
+let currentUser=null,studentData=null;
+let questions=[],seconds=1800,clock=null,submitting=false;
 
-const questions=[
-{q:"What is the capital of India?",a:["Mumbai","New Delhi","Kolkata","Chennai"],c:1},
-{q:"What is 12 × 8?",a:["84","92","96","108"],c:2},
-{q:"Which planet is called the Red Planet?",a:["Earth","Mars","Jupiter","Venus"],c:1},
-{q:"What is the chemical formula of water?",a:["CO2","O2","H2O","NaCl"],c:2},
-{q:"Which is the largest ocean?",a:["Indian","Atlantic","Arctic","Pacific"],c:3}
-];
+const subjects={
+"Class 9":["Maths","Science","English","Hindi"],
+"Class 10":["Maths","Science","English","Hindi"],
+"Class 11":["Physics","Chemistry","Maths","English","Hindi"],
+"Class 12":["Physics","Chemistry","Maths","English","Hindi"]
+};
+
+// Temporary sample bank. Replace with the complete subject-wise bank.
+const bank={
+"Class 9":{
+"Maths":[
+{q:"What is the value of 2 + 3?",a:["4","5","6","7"],c:1},
+{q:"What is the square of 5?",a:["10","15","20","25"],c:3}
+],
+"Science":[
+{q:"Which gas do plants absorb?",a:["Oxygen","Carbon dioxide","Nitrogen","Hydrogen"],c:1},
+{q:"What is the SI unit of force?",a:["Joule","Newton","Watt","Pascal"],c:1}
+],
+"English":[
+{q:"Choose the plural of Child.",a:["Childs","Children","Childes","Childrens"],c:1},
+{q:"Choose the opposite of Hot.",a:["Warm","Cold","Heat","Fire"],c:1}
+],
+"Hindi":[
+{q:"'सूर्य' का एक पर्यायवाची शब्द है?",a:["रवि","जल","पवन","धरती"],c:0},
+{q:"'दिन' का विलोम शब्द क्या है?",a:["सुबह","रात","समय","प्रकाश"],c:1}
+]
+}
+};
 
 function show(id){
-["auth","dashboard","test","result"].forEach(x=>{
-$(x).classList.add("hidden");
-});
+["auth","dashboard","test","result"].forEach(x=>
+$(x).classList.add("hidden"));
 $(id).classList.remove("hidden");
 }
 
-function message(t){
-$("authMessage").textContent=t;
+function updateSubjects(){
+const cls=$("classSelect").value;
+$("subjectSelect").innerHTML=subjects[cls]
+.map(s=>`<option>${s}</option>`).join("");
 }
 
-// REGISTRATION
+$("classSelect").onchange=updateSubjects;
+updateSubjects();
+
 $("registerBtn").onclick=async()=>{
 const name=$("name").value.trim();
-const board=$("board").value;
 const cls=$("className").value;
 const email=$("email").value.trim();
 const password=$("password").value;
-
 if(!name||!cls||!email||!password){
-message("Please fill all fields.");
+$("authMessage").textContent="Please fill all fields.";
 return;
 }
 if(password.length<6){
-message("Password must have at least 6 characters.");
+$("authMessage").textContent="Password must have 6 characters.";
 return;
 }
-
 $("registerBtn").disabled=true;
 try{
 const cred=await createUserWithEmailAndPassword(auth,email,password);
 await setDoc(doc(db,"students",cred.user.uid),{
-name,board,className:cls,email,createdAt:serverTimestamp()
+name,board:"UP Board",className:cls,email,
+createdAt:serverTimestamp()
 });
-message("Account created successfully!");
-}catch(e){
-message(e.message);
-}
+$("authMessage").textContent="Account created!";
+}catch(e){$("authMessage").textContent=e.message;}
 $("registerBtn").disabled=false;
 };
 
-// LOGIN
 $("loginBtn").onclick=async()=>{
 try{
-await signInWithEmailAndPassword(
-auth,$("email").value.trim(),$("password").value
-);
-}catch(e){
-message(e.message);
-}
+await signInWithEmailAndPassword(auth,
+$("email").value.trim(),$("password").value);
+}catch(e){$("authMessage").textContent=e.message;}
 };
 
-// AUTH CHECK
 onAuthStateChanged(auth,async user=>{
-if(user){
+if(!user){currentUser=null;studentData=null;show("auth");return;}
 currentUser=user;
 try{
 const snap=await getDoc(doc(db,"students",user.uid));
 studentData=snap.exists()?snap.data():{
-name:user.email,board:"",className:""
+name:user.email,board:"UP Board",className:"Class 9"
 };
-$("welcome").textContent=
-"Welcome, "+studentData.name+" | "+
-studentData.board+" | "+studentData.className;
+$("welcome").textContent="Welcome, "+studentData.name;
+$("classSelect").value=studentData.className||"Class 9";
+updateSubjects();
 show("dashboard");
 }catch(e){
-message(e.message);
-show("auth");
-}
-}else{
-currentUser=null;
-studentData=null;
+$("authMessage").textContent=e.message;
 show("auth");
 }
 });
 
-// LOGOUT
 $("logoutBtn").onclick=()=>signOut(auth);
 
-// START TEST
 $("startBtn").onclick=()=>{
+const cls=$("classSelect").value;
+const subject=$("subjectSelect").value;
+questions=bank[cls]?.[subject]||[];
+if(questions.length===0){
+alert("Questions for this subject are being prepared. Please try another subject.");
+return;
+}
 seconds=1800;
 submitting=false;
 $("timer").textContent="30:00";
-$("testStudent").textContent=
-studentData.name+" | "+studentData.className;
-
+$("testInfo").textContent=cls+" | "+subject;
 $("questions").innerHTML=questions.map((q,i)=>`
 <div class="question">
 <b>${i+1}. ${q.q}</b>
@@ -237,15 +247,11 @@ ${q.a.map((a,j)=>`
 <label class="option">
 <input type="radio" name="q${i}" value="${j}">
 ${a}
-</label>
-`).join("")}
-</div>
-`).join("");
-
+</label>`).join("")}
+</div>`).join("");
 $("submitBtn").disabled=false;
 show("test");
 clearInterval(clock);
-
 clock=setInterval(()=>{
 seconds--;
 $("timer").textContent="Time Left: "+
@@ -255,92 +261,60 @@ if(seconds<=0)finishTest();
 },1000);
 };
 
-// FINISH TEST
 async function finishTest(){
-if($("test").classList.contains("hidden")||submitting)return;
+if(submitting||$("test").classList.contains("hidden"))return;
 submitting=true;
 clearInterval(clock);
 $("submitBtn").disabled=true;
-
-let score=0;
-let wrong=0;
-let unattempted=0;
-let review=[];
-
+let score=0,wrong=0,unattempted=0,review=[];
 questions.forEach((q,i)=>{
-const selected=document.querySelector(
-`input[name="q${i}"]:checked`
-);
+const selected=document.querySelector(`input[name="q${i}"]:checked`);
 const answer=selected?Number(selected.value):null;
 let status="Unattempted";
-
-if(answer===null){
-unattempted++;
-}else if(answer===q.c){
-score++;
-status="Correct";
-}else{
-wrong++;
-status="Wrong";
-}
-
+if(answer===null)unattempted++;
+else if(answer===q.c){score++;status="Correct";}
+else{wrong++;status="Wrong";}
 review.push({
 question:q.q,
 yourAnswer:answer===null?"Not answered":q.a[answer],
-correctAnswer:q.a[q.c],
-status
+correctAnswer:q.a[q.c],status
 });
 });
-
 const percent=Math.round(score/questions.length*100);
-
 $("resultName").textContent=studentData.name;
 $("marks").textContent=score+" / "+questions.length;
 $("correctCount").textContent="Correct: "+score;
 $("wrongCount").textContent="Wrong: "+wrong;
 $("unattemptedCount").textContent="Unattempted: "+unattempted;
 $("percentage").textContent="Percentage: "+percent+"%";
-
 $("answerReview").innerHTML=review.map((r,i)=>`
 <div class="review-item">
 <b>${i+1}. ${r.question}</b>
 <p>Your Answer: ${r.yourAnswer}</p>
 <p>Correct Answer: ${r.correctAnswer}</p>
-<p class="${r.status==="Correct"?"correct":r.status==="Wrong"?"wrong":""}">
-${r.status}
-</p>
-</div>
-`).join("");
-
+<p class="${r.status==="Correct"?"correct":r.status==="Wrong"?"wrong":""}">${r.status}</p>
+</div>`).join("");
 $("saveMessage").textContent="Saving result...";
 show("result");
-
 try{
 await addDoc(collection(db,"results"),{
 studentId:currentUser.uid,
 studentName:studentData.name,
-board:studentData.board,
-className:studentData.className,
-score:score,
-total:questions.length,
-wrong:wrong,
-unattempted:unattempted,
-percentage:percent,
-answers:review,
+className:$("classSelect").value,
+subject:$("subjectSelect").value,
+score,total:questions.length,wrong,unattempted,
+percentage:percent,answers:review,
 createdAt:serverTimestamp()
 });
 $("saveMessage").textContent="Result saved successfully!";
-}catch(e){
-$("saveMessage").textContent="Result could not be saved: "+e.message;
-}
-
-$("submitBtn").disabled=false;
+}catch(e){$("saveMessage").textContent="Could not save: "+e.message;}
 submitting=false;
+$("submitBtn").disabled=false;
 }
 
 $("submitBtn").onclick=finishTest;
 $("backBtn").onclick=()=>show("dashboard");
-
 </script>
 </body>
 </html>
+
