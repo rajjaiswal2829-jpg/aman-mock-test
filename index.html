@@ -811,7 +811,8 @@ async function submitTest(){
   $("resultSummary").appendChild(p);
  }
 }
-
+$("printCertificateBtn").onclick=()=>window.print();
+ 
 $("dashboardBtn").onclick=()=>{
  clearInterval(timerId);
  show("dashboard");
