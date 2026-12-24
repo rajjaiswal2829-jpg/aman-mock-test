@@ -436,7 +436,7 @@ bank["11"] = {
     make("Electron has which charge?", "Positive", "Negative", "Neutral", "None", 1),
     make("Chemical formula of water?", "CO₂", "H₂O", "O₂", "H₂", 1),
     make("Which is a noble gas?", "Oxygen", "Nitrogen", "Neon", "Hydrogen", 2),
-    make("SI unit of amount of substance?", "Mole", "Gram", "Litre", "Kelvin", 0),
+    make("SI unit of amount of substance?", "Mole",  "Gram", "Litre", "Kelvin", 0),
     make("Isotopes have the same?", "Mass number", "Atomic number", "Neutrons", "Mass", 1),
    make("Bond in NaCl?", "Covalent", "Ionic", "Metallic", "Hydrogen", 1),
     make("Most electronegative element?", "Oxygen", "Chlorine", "Fluorine", "Nitrogen", 2),
@@ -613,8 +613,7 @@ bank["12"] = {
     make("Antonym of Accept?", "Receive", "Reject", "Agree", "Allow", 1),
     make("A group of words with a subject and predicate is a?", "Phrase", "Clause", "Letter", "Syllable", 1)
   ],
-
-  "Hindi": [
+ "Hindi": [
     make("'अग्नि' का पर्यायवाची?", "पावक", "जल", "पवन", "धरती", 0),
     make("'उन्नति' का विलोम?", "प्रगति", "अवनति", "विकास", "सफलता", 1),
     make("'जो कभी न मरे' के लिए एक शब्द?", "अमर", "अजर", "नश्वर", "जीवित", 0),
@@ -648,6 +647,7 @@ let qIndex=0;
 let timerId=null;
 let seconds=1200;
 let submitted=false;
+let activeSetDate="";
 
 function show(id){
  ["authPage","dashboard","testPage","resultPage"].forEach(x=>$(x).classList.add("hidden"));
@@ -740,10 +740,10 @@ onAuthStateChanged(auth,async user=>{
 $("startBtn").onclick=()=>{
  const cls=profile.class;
  const sub=$("subjectSelect").value;
- questions=bank[cls]?.[sub]||[];
- if(questions.length!==20){
-  alert("Questions are not available.");return;
- }
+ const pool=bank[cls]?.[sub]||[];
+ if(pool.length<20){alert("Questions are not available.");return;}
+ activeSetDate=new Date().getFullYear()+"-"+String(new Date().getMonth()+1).padStart(2,"0")+"-"+String(new Date().getDate()).padStart(2,"0");
+ questions=getDailyQuestions(pool,currentUser.uid,cls,sub,activeSetDate);
  answers={};qIndex=0;seconds=1200;submitted=false;
  $("testSubject").textContent="Class "+cls+" • "+sub;
  show("testPage");
@@ -835,6 +835,7 @@ async function submitTest(){
    uid:currentUser.uid,
    subject:$("testSubject").textContent,
    score:correct,wrong,unattempted,percentage,
+   questionSetDate:activeSetDate,
    createdAt:new Date().toISOString()
   });
  }catch(e){
@@ -843,7 +844,7 @@ async function submitTest(){
   $("resultSummary").appendChild(p);
  }
  }
- ("printCertificateBtn").onclick=()=>window.print();
+ $("printCertificateBtn").onclick=()=>window.print();
 
 $("dashboardBtn").onclick=()=>{
  clearInterval(timerId);
@@ -854,5 +855,3 @@ $("dashboardBtn").onclick=()=>{
 </script>
 </body>
 </html>
-
- 
